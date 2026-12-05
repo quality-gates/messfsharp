@@ -1,0 +1,629 @@
+### dirty text custom.xml
+exit=2
+--stdout--
+dirty/Messy.fs:3:LongVariable: Variable name 'extraordinaryLongVariableName' exceeds maximum length 8.
+--stderr--
+
+### dirty text custom40.xml
+exit=0
+--stdout--
+--stderr--
+
+### dirty text bad.xml
+exit=1
+--stdout--
+messfsharp: error: Could not read custom ruleset '/Users/jonathanbaldie/.fleet/events/scratch/9e932f11915a5ee3430177c9f68ebaaa68e369bc82fb43635958c4ba7b0ee47f/et.9VTCBV/case2/bad.xml': Data at the root level is invalid. Line 1, position 1.
+--stderr--
+messfsharp: error: Could not read custom ruleset '/Users/jonathanbaldie/.fleet/events/scratch/9e932f11915a5ee3430177c9f68ebaaa68e369bc82fb43635958c4ba7b0ee47f/et.9VTCBV/case2/bad.xml': Data at the root level is invalid. Line 1, position 1.
+
+### dirty text unknownrule.xml
+exit=0
+--stdout--
+--stderr--
+
+### dirty text unknownrule.xml --verbose
+exit=0
+--stdout--
+--stderr--
+warning: Unknown referenced rule 'NoSuchRuleXYZ' in '/Users/jonathanbaldie/.fleet/events/scratch/9e932f11915a5ee3430177c9f68ebaaa68e369bc82fb43635958c4ba7b0ee47f/et.9VTCBV/case2/unknownrule.xml'.
+
+### dirty text fsharp --verbose
+exit=2
+--stdout--
+dirty/Messy.fs:2:GlobalVariable: Module-level shared value 'counter' is mutable or globally visible.
+--stderr--
+
+### nested text fsharp
+exit=1
+--stdout--
+nested/Kept.fs:2:GlobalVariable: Module-level shared value 'keptCounter' is mutable or globally visible.
+nested/Tests/Ignored.fs:2:GlobalVariable: Module-level shared value 'ignoredCounter' is mutable or globally visible.
+nested/Tests/Ignored2.fsx:1: error: A top-level module in a script must use '=' and an indented body.
+--stderr--
+nested/Tests/Ignored2.fsx:1:1: error: A top-level module in a script must use '=' and an indented body.
+
+### nested text fsharp --ignore-tests
+exit=2
+--stdout--
+nested/Kept.fs:2:GlobalVariable: Module-level shared value 'keptCounter' is mutable or globally visible.
+--stderr--
+
+### nested/Tests/Ignored.fs text fsharp --ignore-tests
+exit=2
+--stdout--
+nested/Tests/Ignored.fs:2:GlobalVariable: Module-level shared value 'ignoredCounter' is mutable or globally visible.
+--stderr--
+
+### nested/Tests text fsharp --ignore-tests
+exit=1
+--stdout--
+nested/Tests/Ignored.fs:2:GlobalVariable: Module-level shared value 'ignoredCounter' is mutable or globally visible.
+nested/Tests/Ignored2.fsx:1: error: A top-level module in a script must use '=' and an indented body.
+--stderr--
+nested/Tests/Ignored2.fsx:1:1: error: A top-level module in a script must use '=' and an indented body.
+
+### space dir sarif fsharp
+exit=2
+--stdout--
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "runs": [
+    {
+      "invocations": [
+        {
+          "executionSuccessful": true,
+          "toolExecutionNotifications": []
+        }
+      ],
+      "results": [
+        {
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "space%20dir/Spaced.fs"
+                },
+                "region": {
+                  "endColumn": 30,
+                  "endLine": 2,
+                  "startColumn": 1,
+                  "startLine": 2
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "Module-level shared value 'spacedCounter' is mutable or globally visible."
+          },
+          "properties": {
+            "context": {
+              "member": null,
+              "module": "Spaced",
+              "namespace": null,
+              "type": null
+            },
+            "helpUri": "https://github.com/quality-gates/messfsharp#globalvariable",
+            "priority": 3,
+            "ruleset": "fsharp"
+          },
+          "ruleId": "GlobalVariable"
+        }
+      ],
+      "tool": {
+        "driver": {
+          "name": "messfsharp",
+          "rules": [
+            {
+              "helpUri": "https://github.com/quality-gates/messfsharp#globalvariable",
+              "id": "GlobalVariable",
+              "name": "GlobalVariable",
+              "shortDescription": {
+                "text": "messfsharp GlobalVariable"
+              }
+            }
+          ],
+          "version": "0.1.18"
+        }
+      }
+    }
+  ],
+  "version": "2.1.0"
+}
+--stderr--
+
+### space dir github fsharp
+exit=2
+--stdout--
+::warning file=space dir/Spaced.fs,line=2,col=1,endLine=2,endColumn=30,title=GlobalVariable::Module-level shared value 'spacedCounter' is mutable or globally visible.
+--stderr--
+
+### space dir json fsharp
+exit=2
+--stdout--
+{
+  "errors": [],
+  "tool": "messfsharp",
+  "version": "0.1.18",
+  "violations": [
+    {
+      "context": {
+        "member": null,
+        "module": "Spaced",
+        "namespace": null,
+        "type": null
+      },
+      "description": "Module-level shared value 'spacedCounter' is mutable or globally visible.",
+      "endColumn": 30,
+      "endLine": 2,
+      "file": "space dir/Spaced.fs",
+      "helpUri": "https://github.com/quality-gates/messfsharp#globalvariable",
+      "priority": 3,
+      "rule": "GlobalVariable",
+      "ruleset": "fsharp",
+      "startColumn": 1,
+      "startLine": 2
+    }
+  ]
+}
+--stderr--
+
+### space dir xml fsharp
+exit=2
+--stdout--
+<report tool="messfsharp" version="0.1.18"><violations><violation file="space dir/Spaced.fs" startLine="2" startColumn="1" endLine="2" endColumn="30" rule="GlobalVariable" ruleset="fsharp" priority="3" helpUri="https://github.com/quality-gates/messfsharp#globalvariable"><description>Module-level shared value 'spacedCounter' is mutable or globally visible.</description><context namespace="" module="Spaced" type="" member="" /></violation></violations><errors /></report>
+--stderr--
+
+### space dir html fsharp
+exit=2
+--stdout--
+<!doctype html>
+<html><head><meta charset="utf-8"><title>messfsharp report</title><style>body{font-family:system-ui,sans-serif}table{border-collapse:collapse;width:100%}th,td{border:1px solid #ddd;padding:.4rem;text-align:left}.p1,.p2{color:#b00020}.p3{color:#8a5700}</style></head><body>
+<h1>messfsharp 0.1.18</h1><table><thead><tr><th>File</th><th>Start</th><th>End</th><th>Rule</th><th>Ruleset</th><th>Priority</th><th>Context</th><th>Description</th><th>Help</th></tr></thead><tbody>
+<tr class="p3"><td>space dir/Spaced.fs</td><td>2:1</td><td>2:30</td><td>GlobalVariable</td><td>fsharp</td><td>3</td><td>Spaced</td><td>Module-level shared value &#39;spacedCounter&#39; is mutable or globally visible.</td><td><a href="https://github.com/quality-gates/messfsharp#globalvariable">https://github.com/quality-gates/messfsharp#globalvariable</a></td></tr>
+</tbody></table>
+</body></html>
+--stderr--
+
+### hash#dir sarif fsharp
+exit=2
+--stdout--
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "runs": [
+    {
+      "invocations": [
+        {
+          "executionSuccessful": true,
+          "toolExecutionNotifications": []
+        }
+      ],
+      "results": [
+        {
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "hash%23dir/Hashed.fs"
+                },
+                "region": {
+                  "endColumn": 30,
+                  "endLine": 2,
+                  "startColumn": 1,
+                  "startLine": 2
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "Module-level shared value 'hashedCounter' is mutable or globally visible."
+          },
+          "properties": {
+            "context": {
+              "member": null,
+              "module": "Hashed",
+              "namespace": null,
+              "type": null
+            },
+            "helpUri": "https://github.com/quality-gates/messfsharp#globalvariable",
+            "priority": 3,
+            "ruleset": "fsharp"
+          },
+          "ruleId": "GlobalVariable"
+        }
+      ],
+      "tool": {
+        "driver": {
+          "name": "messfsharp",
+          "rules": [
+            {
+              "helpUri": "https://github.com/quality-gates/messfsharp#globalvariable",
+              "id": "GlobalVariable",
+              "name": "GlobalVariable",
+              "shortDescription": {
+                "text": "messfsharp GlobalVariable"
+              }
+            }
+          ],
+          "version": "0.1.18"
+        }
+      }
+    }
+  ],
+  "version": "2.1.0"
+}
+--stderr--
+
+### hash#dir github fsharp
+exit=2
+--stdout--
+::warning file=hash#dir/Hashed.fs,line=2,col=1,endLine=2,endColumn=30,title=GlobalVariable::Module-level shared value 'hashedCounter' is mutable or globally visible.
+--stderr--
+
+### hash#dir json fsharp
+exit=2
+--stdout--
+{
+  "errors": [],
+  "tool": "messfsharp",
+  "version": "0.1.18",
+  "violations": [
+    {
+      "context": {
+        "member": null,
+        "module": "Hashed",
+        "namespace": null,
+        "type": null
+      },
+      "description": "Module-level shared value 'hashedCounter' is mutable or globally visible.",
+      "endColumn": 30,
+      "endLine": 2,
+      "file": "hash#dir/Hashed.fs",
+      "helpUri": "https://github.com/quality-gates/messfsharp#globalvariable",
+      "priority": 3,
+      "rule": "GlobalVariable",
+      "ruleset": "fsharp",
+      "startColumn": 1,
+      "startLine": 2
+    }
+  ]
+}
+--stderr--
+
+### amp&dir xml fsharp
+exit=2
+--stdout--
+<report tool="messfsharp" version="0.1.18"><violations><violation file="amp&amp;dir/Amped.fs" startLine="2" startColumn="1" endLine="2" endColumn="27" rule="GlobalVariable" ruleset="fsharp" priority="3" helpUri="https://github.com/quality-gates/messfsharp#globalvariable"><description>Module-level shared value 'ampCounter' is mutable or globally visible.</description><context namespace="" module="Amped" type="" member="" /></violation></violations><errors /></report>
+--stderr--
+
+### amp&dir html fsharp
+exit=2
+--stdout--
+<!doctype html>
+<html><head><meta charset="utf-8"><title>messfsharp report</title><style>body{font-family:system-ui,sans-serif}table{border-collapse:collapse;width:100%}th,td{border:1px solid #ddd;padding:.4rem;text-align:left}.p1,.p2{color:#b00020}.p3{color:#8a5700}</style></head><body>
+<h1>messfsharp 0.1.18</h1><table><thead><tr><th>File</th><th>Start</th><th>End</th><th>Rule</th><th>Ruleset</th><th>Priority</th><th>Context</th><th>Description</th><th>Help</th></tr></thead><tbody>
+<tr class="p3"><td>amp&amp;dir/Amped.fs</td><td>2:1</td><td>2:27</td><td>GlobalVariable</td><td>fsharp</td><td>3</td><td>Amped</td><td>Module-level shared value &#39;ampCounter&#39; is mutable or globally visible.</td><td><a href="https://github.com/quality-gates/messfsharp#globalvariable">https://github.com/quality-gates/messfsharp#globalvariable</a></td></tr>
+</tbody></table>
+</body></html>
+--stderr--
+
+### amp&dir checkstyle fsharp
+exit=2
+--stdout--
+<checkstyle version="10.3" tool="messfsharp" toolVersion="0.1.18"><file name="amp&amp;dir/Amped.fs"><error line="2" column="1" endLine="2" endColumn="27" severity="warning" message="Module-level shared value 'ampCounter' is mutable or globally visible." source="messfsharp.GlobalVariable" ruleset="fsharp" priority="3" namespace="" module="Amped" type="" member="" helpUri="https://github.com/quality-gates/messfsharp#globalvariable" /></file></checkstyle>
+--stderr--
+
+### comma,dir text fsharp
+exit=1
+--stdout--
+comma: error: Requested path does not exist.
+dir: error: Requested path does not exist.
+--stderr--
+comma: error: Requested path does not exist.
+dir: error: Requested path does not exist.
+
+### comma,dir/Comma.fs text fsharp
+exit=1
+--stdout--
+comma: error: Requested path does not exist.
+dir/Comma.fs: error: Requested path does not exist.
+--stderr--
+comma: error: Requested path does not exist.
+dir/Comma.fs: error: Requested path does not exist.
+
+### . text fsharp
+exit=1
+--stdout--
+amp&dir/Amped.fs:2:GlobalVariable: Module-level shared value 'ampCounter' is mutable or globally visible.
+comma,dir/Comma.fs:2:GlobalVariable: Module-level shared value 'commaCounter' is mutable or globally visible.
+dirty/Messy.fs:2:GlobalVariable: Module-level shared value 'counter' is mutable or globally visible.
+hash#dir/Hashed.fs:2:GlobalVariable: Module-level shared value 'hashedCounter' is mutable or globally visible.
+nested/Kept.fs:2:GlobalVariable: Module-level shared value 'keptCounter' is mutable or globally visible.
+nested/Tests/Ignored.fs:2:GlobalVariable: Module-level shared value 'ignoredCounter' is mutable or globally visible.
+space dir/Spaced.fs:2:GlobalVariable: Module-level shared value 'spacedCounter' is mutable or globally visible.
+nested/Tests/Ignored2.fsx:1: error: A top-level module in a script must use '=' and an indented body.
+--stderr--
+nested/Tests/Ignored2.fsx:1:1: error: A top-level module in a script must use '=' and an indented body.
+
+### bin text fsharp
+exit=0
+--stdout--
+--stderr--
+
+### bin/Binned.fs text fsharp
+exit=2
+--stdout--
+bin/Binned.fs:2:GlobalVariable: Module-level shared value 'binCounter' is mutable or globally visible.
+--stderr--
+
+### empty text fsharp
+exit=0
+--stdout--
+--stderr--
+
+### empty json fsharp
+exit=0
+--stdout--
+{
+  "errors": [],
+  "tool": "messfsharp",
+  "version": "0.1.18",
+  "violations": []
+}
+--stderr--
+
+### plain.txt text fsharp
+exit=1
+--stdout--
+plain.txt: error: Path does not match any configured source suffix: /Users/jonathanbaldie/.fleet/events/scratch/9e932f11915a5ee3430177c9f68ebaaa68e369bc82fb43635958c4ba7b0ee47f/et.9VTCBV/case2/plain.txt
+--stderr--
+plain.txt: error: Path does not match any configured source suffix: /Users/jonathanbaldie/.fleet/events/scratch/9e932f11915a5ee3430177c9f68ebaaa68e369bc82fb43635958c4ba7b0ee47f/et.9VTCBV/case2/plain.txt
+
+### plain.txt text fsharp --suffixes .txt
+exit=2
+--stdout--
+plain.txt:2:GlobalVariable: Module-level shared value 'pCounter' is mutable or globally visible.
+--stderr--
+
+### dirty TEXT fsharp
+exit=2
+--stdout--
+dirty/Messy.fs:2:GlobalVariable: Module-level shared value 'counter' is mutable or globally visible.
+--stderr--
+
+### dirty Json fsharp
+exit=2
+--stdout--
+{
+  "errors": [],
+  "tool": "messfsharp",
+  "version": "0.1.18",
+  "violations": [
+    {
+      "context": {
+        "member": null,
+        "module": "Messy",
+        "namespace": null,
+        "type": null
+      },
+      "description": "Module-level shared value 'counter' is mutable or globally visible.",
+      "endColumn": 24,
+      "endLine": 2,
+      "file": "dirty/Messy.fs",
+      "helpUri": "https://github.com/quality-gates/messfsharp#globalvariable",
+      "priority": 3,
+      "rule": "GlobalVariable",
+      "ruleset": "fsharp",
+      "startColumn": 1,
+      "startLine": 2
+    }
+  ]
+}
+--stderr--
+
+### dirty text fsharp,opinionated
+exit=2
+--stdout--
+dirty/Messy.fs:2:GlobalVariable: Module-level shared value 'counter' is mutable or globally visible.
+--stderr--
+
+### dirty text opinionated,fsharp
+exit=2
+--stdout--
+dirty/Messy.fs:2:GlobalVariable: Module-level shared value 'counter' is mutable or globally visible.
+--stderr--
+
+### dirty text fsharp,fsharp
+exit=2
+--stdout--
+dirty/Messy.fs:2:GlobalVariable: Module-level shared value 'counter' is mutable or globally visible.
+--stderr--
+
+### dirty text fsharp --only GlobalVariable --disable GlobalVariable
+exit=0
+--stdout--
+--stderr--
+
+### dirty text fsharp --disable GlobalVariable --only GlobalVariable
+exit=0
+--stdout--
+--stderr--
+
+### --ignore-tests nested text fsharp
+exit=2
+--stdout--
+nested/Kept.fs:2:GlobalVariable: Module-level shared value 'keptCounter' is mutable or globally visible.
+--stderr--
+
+### dirty --ignore-tests text fsharp
+exit=2
+--stdout--
+dirty/Messy.fs:2:GlobalVariable: Module-level shared value 'counter' is mutable or globally visible.
+--stderr--
+
+### --verbose dirty text fsharp
+exit=2
+--stdout--
+dirty/Messy.fs:2:GlobalVariable: Module-level shared value 'counter' is mutable or globally visible.
+--stderr--
+
+### dirty text fsharp --reportfile reports2/out.json
+exit=2
+--stdout--
+--stderr--
+
+dirty/Messy.fs:2:GlobalVariable: Module-level shared value 'counter' is mutable or globally visible.
+### dirty text fsharp --reportfile reports2
+exit=1
+--stdout--
+--stderr--
+error: Could not render or write report: Access to the path '/Users/jonathanbaldie/.fleet/events/scratch/9e932f11915a5ee3430177c9f68ebaaa68e369bc82fb43635958c4ba7b0ee47f/et.9VTCBV/case2/reports2' is denied.
+
+### dirty text fsharp --reportfile /nonexistent-root-xyz/out.txt
+exit=1
+--stdout--
+--stderr--
+error: Could not render or write report: Read-only file system : '/nonexistent-root-xyz'
+
+### dirty text unknownrule.xml --reportfile reports2/ruleset-err.txt
+exit=0
+--stdout--
+--stderr--
+
+### missingpath text fsharp --reportfile reports2/missing.txt
+exit=1
+--stdout--
+--stderr--
+missingpath: error: Requested path does not exist.
+
+missingpath: error: Requested path does not exist.
+### dirty text fsharp --suffixes fs
+exit=2
+--stdout--
+dirty/Messy.fs:2:GlobalVariable: Module-level shared value 'counter' is mutable or globally visible.
+--stderr--
+
+### dirty text fsharp --suffixes FS
+exit=2
+--stdout--
+dirty/Messy.fs:2:GlobalVariable: Module-level shared value 'counter' is mutable or globally visible.
+--stderr--
+
+### dirty text fsharp --suffixes .FS
+exit=2
+--stdout--
+dirty/Messy.fs:2:GlobalVariable: Module-level shared value 'counter' is mutable or globally visible.
+--stderr--
+
+### dirty text fsharp --suffixes .fs, .fsx
+exit=2
+--stdout--
+dirty/Messy.fs:2:GlobalVariable: Module-level shared value 'counter' is mutable or globally visible.
+--stderr--
+
+### dirty text fsharp --exclude messy
+exit=0
+--stdout--
+--stderr--
+
+### dirty text fsharp --exclude MESSY
+exit=0
+--stdout--
+--stderr--
+
+### dirty text fsharp --exclude dirty
+exit=0
+--stdout--
+--stderr--
+
+### dirty text fsharp --basedir dirty
+exit=2
+--stdout--
+Messy.fs:2:GlobalVariable: Module-level shared value 'counter' is mutable or globally visible.
+--stderr--
+
+### dirty text fsharp --basedir dirty/
+exit=2
+--stdout--
+Messy.fs:2:GlobalVariable: Module-level shared value 'counter' is mutable or globally visible.
+--stderr--
+
+### dirty text fsharp --basedir ./dirty
+exit=2
+--stdout--
+Messy.fs:2:GlobalVariable: Module-level shared value 'counter' is mutable or globally visible.
+--stderr--
+
+### dirty text fsharp --basedir ../case2/dirty
+exit=2
+--stdout--
+Messy.fs:2:GlobalVariable: Module-level shared value 'counter' is mutable or globally visible.
+--stderr--
+
+### suppressed.fs text fsharp
+exit=0
+--stdout--
+--stderr--
+
+### suppressed.fs text fsharp --strict
+exit=2
+--stdout--
+suppressed.fs:3:GlobalVariable: Module-level shared value 'suppressedCounter' is mutable or globally visible.
+--stderr--
+
+### dirty text fsharp -- --ignore-tests
+exit=1
+--stdout--
+--stderr--
+error: Unknown option '--'.
+Try 'messfsharp --help' for usage.
+
+### -- dirty text fsharp
+exit=1
+--stdout--
+--stderr--
+error: Unknown option '--'.
+Try 'messfsharp --help' for usage.
+
+### dirty text fsharp -v
+exit=2
+--stdout--
+dirty/Messy.fs:2:GlobalVariable: Module-level shared value 'counter' is mutable or globally visible.
+--stderr--
+
+### dirty text fsharp --minimumpriority 0
+exit=1
+--stdout--
+--stderr--
+error: --minimumpriority expects a priority between 1 and 5, received '0'.
+Try 'messfsharp --help' for usage.
+
+### dirty text fsharp --minimumpriority 6
+exit=1
+--stdout--
+--stderr--
+error: --minimumpriority expects a priority between 1 and 5, received '6'.
+Try 'messfsharp --help' for usage.
+
+### dirty text fsharp --minimumpriority abc
+exit=1
+--stdout--
+--stderr--
+error: --minimumpriority expects a priority between 1 and 5, received 'abc'.
+Try 'messfsharp --help' for usage.
+
+### dirty text fsharp --minimumpriority 3.5
+exit=1
+--stdout--
+--stderr--
+error: --minimumpriority expects a priority between 1 and 5, received '3.5'.
+Try 'messfsharp --help' for usage.
+
+### dirty text fsharp --minimumpriority -1
+exit=1
+--stdout--
+--stderr--
+error: --minimumpriority requires a value.
+Try 'messfsharp --help' for usage.
+

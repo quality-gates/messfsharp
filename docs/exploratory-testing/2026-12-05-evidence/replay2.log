@@ -1,0 +1,14 @@
+=== replay 1 pattern ===
+src/P1.fs:3:UnknownEffect: 'isGreen' has unknown effect from 'Green' because the target is outside the analyzed subset.
+exit=2
+=== replay 1 construction ===
+exit=0
+=== replay 1 stdlib pattern ===
+exit=0
+=== replay 2 pattern ===
+src/P1.fs:3:UnknownEffect: 'isGreen' has unknown effect from 'Green' because the target is outside the analyzed subset.
+exit=2
+=== replay 2 construction ===
+exit=0
+=== replay 2 stdlib pattern ===
+exit=0

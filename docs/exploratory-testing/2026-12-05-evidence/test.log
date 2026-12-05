@@ -1,0 +1,6 @@
+  MessFSharp -> /Users/jonathanbaldie/Code-2/github.com/quality-gates/messfsharp/src/MessFSharp/bin/Release/net10.0/messfsharp.dll
+  MessFSharp.Tests -> /Users/jonathanbaldie/Code-2/github.com/quality-gates/messfsharp/tests/MessFSharp.Tests/bin/Release/net10.0/MessFSharp.Tests.dll
+Test run for /Users/jonathanbaldie/Code-2/github.com/quality-gates/messfsharp/tests/MessFSharp.Tests/bin/Release/net10.0/MessFSharp.Tests.dll (.NETCoreApp,Version=v10.0)
+A total of 1 test files matched the specified pattern.
+
+Passed!  - Failed:     0, Passed:   264, Skipped:     0, Total:   264, Duration: 24 s - MessFSharp.Tests.dll (net10.0)

@@ -1,0 +1,66 @@
+### src/Min.fs text fsharp
+exit=2
+--stdout--
+src/Min.fs:4:UnusedLocalVariable: Local binding 'helper' is never used.
+--stderr--
+
+### src/Min.fs text fsharp --only UnusedLocalVariable,UnusedPrivateField,UnusedPrivateMethod
+exit=2
+--stdout--
+src/Min.fs:4:UnusedLocalVariable: Local binding 'helper' is never used.
+--stderr--
+
+### src/ValueField.fs text fsharp
+exit=0
+--stdout--
+--stderr--
+
+### src/ValueField.fs text fsharp --only UnusedLocalVariable,UnusedPrivateField,UnusedPrivateMethod
+exit=0
+--stdout--
+--stderr--
+
+### src/UnusedFn.fs text fsharp
+exit=2
+--stdout--
+src/UnusedFn.fs:4:UnusedLocalVariable: Local binding 'helper' is never used.
+--stderr--
+
+### src/UnusedFn.fs text fsharp --only UnusedLocalVariable,UnusedPrivateField,UnusedPrivateMethod
+exit=2
+--stdout--
+src/UnusedFn.fs:4:UnusedLocalVariable: Local binding 'helper' is never used.
+--stderr--
+
+### src/After.fs text fsharp
+exit=2
+--stdout--
+src/After.fs:5:UnusedLocalVariable: Local binding 'helper' is never used.
+--stderr--
+
+### src/After.fs text fsharp --only UnusedLocalVariable,UnusedPrivateField,UnusedPrivateMethod
+exit=2
+--stdout--
+src/After.fs:5:UnusedLocalVariable: Local binding 'helper' is never used.
+--stderr--
+
+### src/ModuleFn.fs text fsharp
+exit=0
+--stdout--
+--stderr--
+
+### src/ModuleFn.fs text fsharp --only UnusedLocalVariable,UnusedPrivateField,UnusedPrivateMethod
+exit=0
+--stdout--
+--stderr--
+
+### src/LocalFn.fs text fsharp
+exit=0
+--stdout--
+--stderr--
+
+### src/LocalFn.fs text fsharp --only UnusedLocalVariable,UnusedPrivateField,UnusedPrivateMethod
+exit=0
+--stdout--
+--stderr--
+

@@ -1,0 +1,14 @@
+=== replay 1 ===
+src/Min.fs:4:UnusedLocalVariable: Local binding 'helper' is never used.
+exit=2
+src/Min.fs:4:UnusedLocalVariable: Local binding 'helper' is never used.
+exit=2
+=== replay 2 ===
+src/Min.fs:4:UnusedLocalVariable: Local binding 'helper' is never used.
+exit=2
+src/Min.fs:4:UnusedLocalVariable: Local binding 'helper' is never used.
+exit=2
+=== LCOM case ===
+src/C.fs:3:LackOfCohesionOfMethods: Type methods form 2 cohesion groups.
+src/C.fs:5:UnusedLocalVariable: Local binding 'helper' is never used.
+exit=2

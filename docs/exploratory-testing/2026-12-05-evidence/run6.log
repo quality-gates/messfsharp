@@ -1,0 +1,305 @@
+### src text fsharp
+exit=2
+--stdout--
+src/B.fs:14:GlobalVariable: Module-level shared value 'cache' is mutable or globally visible.
+src/C.fs:3:LackOfCohesionOfMethods: Type methods form 2 cohesion groups.
+src/C.fs:5:UnusedLocalVariable: Local binding 'helper' is never used.
+src/E.fs:12:UnusedLocalVariable: Local binding 'y' is never used.
+--stderr--
+
+### src text fsharp,opinionated
+exit=2
+--stdout--
+src/A.fs:7:ShortVariable: Variable name 'w' is shorter than minimum length 3.
+src/A.fs:12:ShortVariable: Variable name 'n' is shorter than minimum length 3.
+src/B.fs:8:ShortVariable: Variable name 'c' is shorter than minimum length 3.
+src/B.fs:14:StaticAccess: Explicit static access is enabled by an opinionated policy.
+src/B.fs:14:GlobalVariable: Module-level shared value 'cache' is mutable or globally visible.
+src/B.fs:20:ShortVariable: Variable name 'v' is shorter than minimum length 3.
+src/C.fs:3:LackOfCohesionOfMethods: Type methods form 2 cohesion groups.
+src/C.fs:5:UnusedLocalVariable: Local binding 'helper' is never used.
+src/D.fs:3:StaticAccess: Explicit static access is enabled by an opinionated policy.
+src/E.fs:8:UnusedFormalParameter: Formal parameter 'unused' is never used.
+src/E.fs:12:ShortVariable: Variable name 'y' is shorter than minimum length 3.
+src/E.fs:12:UnusedLocalVariable: Local binding 'y' is never used.
+--stderr--
+
+### src json fsharp,opinionated
+exit=2
+--stdout--
+{
+  "errors": [],
+  "tool": "messfsharp",
+  "version": "0.1.18",
+  "violations": [
+    {
+      "context": {
+        "member": null,
+        "module": "Alpha",
+        "namespace": null,
+        "type": null
+      },
+      "description": "Variable name 'w' is shorter than minimum length 3.",
+      "endColumn": 27,
+      "endLine": 7,
+      "file": "src/A.fs",
+      "helpUri": "https://github.com/quality-gates/messfsharp#shortvariable",
+      "priority": 3,
+      "rule": "ShortVariable",
+      "ruleset": "opinionated",
+      "startColumn": 15,
+      "startLine": 7
+    },
+    {
+      "context": {
+        "member": null,
+        "module": "Alpha",
+        "namespace": null,
+        "type": null
+      },
+      "description": "Variable name 'n' is shorter than minimum length 3.",
+      "endColumn": 22,
+      "endLine": 12,
+      "file": "src/A.fs",
+      "helpUri": "https://github.com/quality-gates/messfsharp#shortvariable",
+      "priority": 3,
+      "rule": "ShortVariable",
+      "ruleset": "opinionated",
+      "startColumn": 19,
+      "startLine": 12
+    },
+    {
+      "context": {
+        "member": null,
+        "module": "Beta",
+        "namespace": null,
+        "type": null
+      },
+      "description": "Variable name 'c' is shorter than minimum length 3.",
+      "endColumn": 19,
+      "endLine": 8,
+      "file": "src/B.fs",
+      "helpUri": "https://github.com/quality-gates/messfsharp#shortvariable",
+      "priority": 3,
+      "rule": "ShortVariable",
+      "ruleset": "opinionated",
+      "startColumn": 16,
+      "startLine": 8
+    },
+    {
+      "context": {
+        "member": null,
+        "module": "Beta",
+        "namespace": null,
+        "type": null
+      },
+      "description": "Explicit static access is enabled by an opinionated policy.",
+      "endColumn": 72,
+      "endLine": 14,
+      "file": "src/B.fs",
+      "helpUri": "https://github.com/quality-gates/messfsharp#staticaccess",
+      "priority": 3,
+      "rule": "StaticAccess",
+      "ruleset": "opinionated",
+      "startColumn": 1,
+      "startLine": 14
+    },
+    {
+      "context": {
+        "member": null,
+        "module": "Beta",
+        "namespace": null,
+        "type": null
+      },
+      "description": "Module-level shared value 'cache' is mutable or globally visible.",
+      "endColumn": 1,
+      "endLine": 15,
+      "file": "src/B.fs",
+      "helpUri": "https://github.com/quality-gates/messfsharp#globalvariable",
+      "priority": 3,
+      "rule": "GlobalVariable",
+      "ruleset": "fsharp",
+      "startColumn": 1,
+      "startLine": 14
+    },
+    {
+      "context": {
+        "member": null,
+        "module": "Beta",
+        "namespace": null,
+        "type": null
+      },
+      "description": "Variable name 'v' is shorter than minimum length 3.",
+      "endColumn": 27,
+      "endLine": 20,
+      "file": "src/B.fs",
+      "helpUri": "https://github.com/quality-gates/messfsharp#shortvariable",
+      "priority": 3,
+      "rule": "ShortVariable",
+      "ruleset": "opinionated",
+      "startColumn": 9,
+      "startLine": 20
+    },
+    {
+      "context": {
+        "member": null,
+        "module": "Gamma",
+        "namespace": null,
+        "type": "Service"
+      },
+      "description": "Type methods form 2 cohesion groups.",
+      "endColumn": 49,
+      "endLine": 8,
+      "file": "src/C.fs",
+      "helpUri": "https://github.com/quality-gates/messfsharp#lackofcohesionofmethods",
+      "priority": 3,
+      "rule": "LackOfCohesionOfMethods",
+      "ruleset": "fsharp",
+      "startColumn": 1,
+      "startLine": 3
+    },
+    {
+      "context": {
+        "member": null,
+        "module": "Gamma",
+        "namespace": null,
+        "type": "Service"
+      },
+      "description": "Local binding 'helper' is never used.",
+      "endColumn": 29,
+      "endLine": 5,
+      "file": "src/C.fs",
+      "helpUri": "https://github.com/quality-gates/messfsharp#unusedlocalvariable",
+      "priority": 3,
+      "rule": "UnusedLocalVariable",
+      "ruleset": "fsharp",
+      "startColumn": 5,
+      "startLine": 5
+    },
+    {
+      "context": {
+        "member": null,
+        "module": "Delta",
+        "namespace": null,
+        "type": null
+      },
+      "description": "Explicit static access is enabled by an opinionated policy.",
+      "endColumn": 60,
+      "endLine": 3,
+      "file": "src/D.fs",
+      "helpUri": "https://github.com/quality-gates/messfsharp#staticaccess",
+      "priority": 3,
+      "rule": "StaticAccess",
+      "ruleset": "opinionated",
+      "startColumn": 1,
+      "startLine": 3
+    },
+    {
+      "context": {
+        "member": null,
+        "module": "Epsilon",
+        "namespace": null,
+        "type": null
+      },
+      "description": "Formal parameter 'unused' is never used.",
+      "endColumn": 52,
+      "endLine": 8,
+      "file": "src/E.fs",
+      "helpUri": "https://github.com/quality-gates/messfsharp#unusedformalparameter",
+      "priority": 3,
+      "rule": "UnusedFormalParameter",
+      "ruleset": "opinionated",
+      "startColumn": 30,
+      "startLine": 8
+    },
+    {
+      "context": {
+        "member": null,
+        "module": "Epsilon",
+        "namespace": null,
+        "type": null
+      },
+      "description": "Variable name 'y' is shorter than minimum length 3.",
+      "endColumn": 14,
+      "endLine": 12,
+      "file": "src/E.fs",
+      "helpUri": "https://github.com/quality-gates/messfsharp#shortvariable",
+      "priority": 3,
+      "rule": "ShortVariable",
+      "ruleset": "opinionated",
+      "startColumn": 5,
+      "startLine": 12
+    },
+    {
+      "context": {
+        "member": null,
+        "module": "Epsilon",
+        "namespace": null,
+        "type": null
+      },
+      "description": "Local binding 'y' is never used.",
+      "endColumn": 14,
+      "endLine": 12,
+      "file": "src/E.fs",
+      "helpUri": "https://github.com/quality-gates/messfsharp#unusedlocalvariable",
+      "priority": 3,
+      "rule": "UnusedLocalVariable",
+      "ruleset": "fsharp",
+      "startColumn": 5,
+      "startLine": 12
+    }
+  ]
+}
+--stderr--
+
+### src text explicitness
+exit=2
+--stdout--
+src/A.fs:18:UnknownEffect: 'pipeline' has unknown effect from 'List.filter' because the target is outside the analyzed subset.
+src/A.fs:19:UnknownEffect: 'pipeline' has unknown effect from 'List.sum' because the target is outside the analyzed subset.
+src/A.fs:23:UnknownEffect: '<async>' has unknown effect from 'Async.Sleep' because the target is outside the analyzed subset.
+src/B.fs:11:UnknownEffect: 'colourName' has unknown effect from 'Green' because the target is outside the analyzed subset.
+src/B.fs:12:UnknownEffect: 'colourName' has unknown effect from 'Blue' because the target is outside the analyzed subset.
+src/B.fs:14:UnknownEffect: '<module>' has unknown effect from 'System.Collections.Generic.Dictionary' because the target is outside the analyzed subset.
+src/B.fs:17:ImplicitInput: 'getOrAdd' reads mutable shared value 'cache' instead of taking it as an argument.
+src/B.fs:21:ImplicitOutput: 'getOrAdd' writes shared value 'cache' instead of returning the new value.
+src/C.fs:6:UnknownEffect: 'Run' has unknown effect from 'helper' because the target is outside the analyzed subset.
+src/C.fs:8:ImplicitOutput: 'Increment' mutates argument 'state' instead of returning a new value.
+src/C.fs:12:UnknownEffect: 'createService' has unknown effect from 'svc.Increment' because the target is outside the analyzed subset.
+src/D.fs:3:UnknownEffect: '<lazy>' has unknown effect from 'System.Threading.Thread.Sleep' because the target is outside the analyzed subset.
+src/D.fs:4:UnknownEffect: 'forceIt' has unknown effect from 'System.Threading.Thread.Sleep' because the target is outside the analyzed subset.
+src/E.fs:5:ImplicitOutput: 'main' performs ambient output 'printfn' instead of returning data.
+--stderr--
+
+### src text unusedcode
+exit=2
+--stdout--
+src/C.fs:5:UnusedLocalVariable: Local binding 'helper' is never used.
+src/E.fs:8:UnusedFormalParameter: Formal parameter 'unused' is never used.
+src/E.fs:12:UnusedLocalVariable: Local binding 'y' is never used.
+--stderr--
+
+### src text naming
+exit=2
+--stdout--
+src/A.fs:7:ShortVariable: Variable name 'w' is shorter than minimum length 3.
+src/A.fs:12:ShortVariable: Variable name 'n' is shorter than minimum length 3.
+src/B.fs:8:ShortVariable: Variable name 'c' is shorter than minimum length 3.
+src/B.fs:20:ShortVariable: Variable name 'v' is shorter than minimum length 3.
+src/E.fs:12:ShortVariable: Variable name 'y' is shorter than minimum length 3.
+--stderr--
+
+### src text cleancode,design,controversial
+exit=2
+--stdout--
+src/B.fs:14:StaticAccess: Explicit static access is enabled by an opinionated policy.
+src/B.fs:14:GlobalVariable: Module-level shared value 'cache' is mutable or globally visible.
+src/C.fs:3:LackOfCohesionOfMethods: Type methods form 2 cohesion groups.
+src/D.fs:3:StaticAccess: Explicit static access is enabled by an opinionated policy.
+--stderr--
+
+### src text codesize
+exit=0
+--stdout--
+--stderr--
+
