@@ -760,7 +760,13 @@ module Model =
         | None -> nearestParent declarations line
 
     let private referenceScope (declarations: Declaration list) (declaration: Declaration) sourceLineCount =
-        if declaration.Kind = Field then
+        // A field or a let-bound binding directly in a type body is visible in the whole type body.
+        // Members can call a type-local helper from any member, before or after its declaration.
+        if
+            declaration.Kind = Field
+            || ((declaration.Kind = Value || declaration.Kind = Function)
+                && declaration.ParentKind = Some Type)
+        then
             declarations
             |> List.filter (fun candidate ->
                 candidate.Kind = Type
@@ -817,8 +823,14 @@ module Model =
             && not candidate.IsFunction
             && (token.Line, token.Column) < candidate.VisibleFrom
 
+        // A type-local binding is visible in the whole type body, so a member before
+        // the declaration can still use it. Other bindings are visible only from their line.
+        let isTypeLocal (candidate: Declaration) =
+            (candidate.Kind = Value || candidate.Kind = Function)
+            && candidate.ParentKind = Some Type
+
         let visibleAt (token: SyntaxToken) (candidate: Declaration, (startLine, endLine)) =
-            candidate.Location.StartLine <= token.Line
+            (candidate.Location.StartLine <= token.Line || isTypeLocal candidate)
             && not (insideValueBody token candidate)
             && token.Line >= startLine
             && token.Line <= endLine
