@@ -4474,7 +4474,7 @@ type Leaf() =
 
         let expected =
             [ "UnknownEffect",
-              39,
+              43,
               "'unknownPattern' has unknown effect from 'UnknownCase' because the target is outside the analyzed subset." ]
             |> List.sort
 

@@ -34,6 +34,10 @@ let optionValue opt =
 
 let greenParameter (Green n) = n
 
+let greenFromLet colour =
+    let (Green n) = colour
+    n
+
 let unknownPattern value =
     match value with
     | UnknownCase n -> n
