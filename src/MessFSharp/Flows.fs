@@ -3067,10 +3067,11 @@ module Flows =
           OwnerLine = current.Line
           Location = flowLocation }
 
+    let private isLocalConstructor (resolvers: Resolvers) current name =
+        enclosing current.Path
+        |> List.exists (fun path -> Set.contains (path, name) resolvers.PureConstructors)
+
     let private isKnownPureCall (resolvers: Resolvers) current identifiers =
-        let isLocalConstructor name =
-            enclosing current.Path
-            |> List.exists (fun path -> Set.contains (path, name) resolvers.PureConstructors)
 
         match identifiers with
         | [ "async" ]
@@ -3119,7 +3120,7 @@ module Flows =
                       "Some"
                       "Dictionary"
                       "ResizeArray" ])
-            || isLocalConstructor name
+            || isLocalConstructor resolvers current name
         | _ -> false
 
     let private effectFromOrigin direction origin =
@@ -3192,7 +3193,12 @@ module Flows =
                 |> List.exists (fun (parameter, _) ->
                     parameter.Contains("|" + name + "|", System.StringComparison.Ordinal))
 
-            if active || name <> "Some" && name <> "None" then
+            if
+                active
+                || (name <> "Some"
+                    && name <> "None"
+                    && not (isLocalConstructor resolvers current name))
+            then
                 [ UnknownEffect(UnknownCall name) ]
             else
                 []

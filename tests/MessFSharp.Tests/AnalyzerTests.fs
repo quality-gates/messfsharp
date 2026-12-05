@@ -4461,6 +4461,26 @@ type Leaf() =
         Assert.Equal<(string * int * string) list>(expected, actual)
 
     [<Fact>]
+    let ``pattern matching a same-file union case is not an unknown effect`` () =
+        let result =
+            Engine.run "0.1.0" (options [ fixture "issue-246-pattern-union-case.fs" ] [ "explicitness" ] Json)
+
+        Assert.Empty(result.Report.Errors)
+
+        let actual =
+            result.Report.Violations
+            |> List.map (fun violation -> violation.RuleName, violation.Location.StartLine, violation.Description)
+            |> List.sort
+
+        let expected =
+            [ "UnknownEffect",
+              39,
+              "'unknownPattern' has unknown effect from 'UnknownCase' because the target is outside the analyzed subset." ]
+            |> List.sort
+
+        Assert.Equal<(string * int * string) list>(expected, actual)
+
+    [<Fact>]
     let ``inline object expression and interface members are not modeled as local bindings`` () =
         let analyzed =
             analyzeSource
