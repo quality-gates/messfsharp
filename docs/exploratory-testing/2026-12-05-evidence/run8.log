@@ -1,0 +1,24 @@
+### src/DU.fs text explicitness
+exit=2
+--stdout--
+src/DU.fs:11:UnknownEffect: 'colourName' has unknown effect from 'Green' because the target is outside the analyzed subset.
+src/DU.fs:12:UnknownEffect: 'colourName' has unknown effect from 'Blue' because the target is outside the analyzed subset.
+--stderr--
+
+### src/DU2.fs text explicitness
+exit=2
+--stdout--
+src/DU2.fs:8:UnknownEffect: 'isGreen' has unknown effect from 'Green' because the target is outside the analyzed subset.
+--stderr--
+
+### src/Opt.fs text explicitness
+exit=0
+--stdout--
+--stderr--
+
+### src/List.fs text explicitness
+exit=2
+--stdout--
+src/List.fs:6:UnknownEffect: 'f' has unknown effect from 'List.filter' because the target is outside the analyzed subset.
+--stderr--
+

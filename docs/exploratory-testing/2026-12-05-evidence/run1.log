@@ -1,0 +1,932 @@
+### --help
+exit=0
+--stdout--
+messfsharp - an idiomatic F# mess detector
+
+Usage:
+  messfsharp <paths> <format> <ruleset[,ruleset...]> [options]
+
+Paths are comma-separated files or directories. Formats are:
+  text, xml, json, html, ansi, github, gitlab, checkstyle, sarif
+
+Rulesets are: fsharp, cleancode, codesize, controversial, design,
+  naming, unusedcode, opinionated, explicitness, strictexplicitness,
+  or a custom XML ruleset path.
+
+Options:
+  --minimumpriority <1..5>       Retain priorities less than or equal to this value.
+  --maximumpriority <1..5>       Retain priorities greater than or equal to this value.
+  --reportfile <path>            Write the report to a file instead of stdout.
+  --basedir <path>               Make report paths relative to this directory.
+  --suffixes <.fs,...>           Replace the source suffix list.
+  --exclude <text,...>           Exclude paths containing these substrings.
+  --enable, --only <rule,...>    Select only named loaded rules.
+  --disable <rule,...>           Remove named loaded rules.
+  --ignore-tests                 Skip common test files and directories.
+  --strict                       Include findings with source suppressions.
+  --color                        Colorize text output when appropriate.
+  --verbose, -v                  Include diagnostic rule-loading warnings.
+  --version                      Print the installed version.
+  --help, -h, help               Print this help.
+  --ignore-errors-on-exit        Do not return 1 for processing errors.
+  --ignore-violations-on-exit    Do not return 2 for violations.
+
+--stderr--
+
+### --version
+exit=0
+--stdout--
+messfsharp 0.1.18
+--stderr--
+
+### clean text fsharp
+exit=0
+--stdout--
+--stderr--
+
+### dirty text fsharp
+exit=1
+--stdout--
+dirty/Messy.fs:2:GlobalVariable: Module-level shared value 'counter' is mutable or globally visible.
+dirty/script.fsx:1:GlobalVariable: Module-level shared value 'scriptCounter' is mutable or globally visible.
+dirty/Broken.fs:3: error: Incomplete structured construct at or before this point in binding
+dirty/Broken.fs:3: error: Unexpected syntax or possible incorrect indentation: this token is offside of context started at position (2:1). Try indenting this further.
+To continue using non-conforming indentation, pass the '--strict-indentation-' flag to the compiler, or set the language version to F# 7.
+--stderr--
+dirty/Broken.fs:3:1: error: Incomplete structured construct at or before this point in binding
+dirty/Broken.fs:3:1: error: Unexpected syntax or possible incorrect indentation: this token is offside of context started at position (2:1). Try indenting this further.
+To continue using non-conforming indentation, pass the '--strict-indentation-' flag to the compiler, or set the language version to F# 7.
+
+### dirty json fsharp
+exit=1
+--stdout--
+{
+  "errors": [
+    {
+      "file": "dirty/Broken.fs",
+      "location": {
+        "endColumn": 1,
+        "endLine": 3,
+        "file": "dirty/Broken.fs",
+        "startColumn": 1,
+        "startLine": 3
+      },
+      "message": "Incomplete structured construct at or before this point in binding"
+    },
+    {
+      "file": "dirty/Broken.fs",
+      "location": {
+        "endColumn": 1,
+        "endLine": 3,
+        "file": "dirty/Broken.fs",
+        "startColumn": 1,
+        "startLine": 3
+      },
+      "message": "Unexpected syntax or possible incorrect indentation: this token is offside of context started at position (2:1). Try indenting this further.\nTo continue using non-conforming indentation, pass the '--strict-indentation-' flag to the compiler, or set the language version to F# 7."
+    }
+  ],
+  "tool": "messfsharp",
+  "version": "0.1.18",
+  "violations": [
+    {
+      "context": {
+        "member": null,
+        "module": "Messy",
+        "namespace": null,
+        "type": null
+      },
+      "description": "Module-level shared value 'counter' is mutable or globally visible.",
+      "endColumn": 24,
+      "endLine": 2,
+      "file": "dirty/Messy.fs",
+      "helpUri": "https://github.com/quality-gates/messfsharp#globalvariable",
+      "priority": 3,
+      "rule": "GlobalVariable",
+      "ruleset": "fsharp",
+      "startColumn": 1,
+      "startLine": 2
+    },
+    {
+      "context": {
+        "member": null,
+        "module": null,
+        "namespace": null,
+        "type": null
+      },
+      "description": "Module-level shared value 'scriptCounter' is mutable or globally visible.",
+      "endColumn": 30,
+      "endLine": 1,
+      "file": "dirty/script.fsx",
+      "helpUri": "https://github.com/quality-gates/messfsharp#globalvariable",
+      "priority": 3,
+      "rule": "GlobalVariable",
+      "ruleset": "fsharp",
+      "startColumn": 1,
+      "startLine": 1
+    }
+  ]
+}
+--stderr--
+dirty/Broken.fs:3:1: error: Incomplete structured construct at or before this point in binding
+dirty/Broken.fs:3:1: error: Unexpected syntax or possible incorrect indentation: this token is offside of context started at position (2:1). Try indenting this further.
+To continue using non-conforming indentation, pass the '--strict-indentation-' flag to the compiler, or set the language version to F# 7.
+
+### dirty sarif fsharp
+exit=1
+--stdout--
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "runs": [
+    {
+      "invocations": [
+        {
+          "executionSuccessful": false,
+          "toolExecutionNotifications": [
+            {
+              "level": "error",
+              "locations": [
+                {
+                  "physicalLocation": {
+                    "artifactLocation": {
+                      "uri": "dirty/Broken.fs"
+                    },
+                    "region": {
+                      "endColumn": 1,
+                      "endLine": 3,
+                      "startColumn": 1,
+                      "startLine": 3
+                    }
+                  }
+                }
+              ],
+              "message": {
+                "text": "Incomplete structured construct at or before this point in binding"
+              }
+            },
+            {
+              "level": "error",
+              "locations": [
+                {
+                  "physicalLocation": {
+                    "artifactLocation": {
+                      "uri": "dirty/Broken.fs"
+                    },
+                    "region": {
+                      "endColumn": 1,
+                      "endLine": 3,
+                      "startColumn": 1,
+                      "startLine": 3
+                    }
+                  }
+                }
+              ],
+              "message": {
+                "text": "Unexpected syntax or possible incorrect indentation: this token is offside of context started at position (2:1). Try indenting this further.\nTo continue using non-conforming indentation, pass the '--strict-indentation-' flag to the compiler, or set the language version to F# 7."
+              }
+            }
+          ]
+        }
+      ],
+      "results": [
+        {
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "dirty/Messy.fs"
+                },
+                "region": {
+                  "endColumn": 24,
+                  "endLine": 2,
+                  "startColumn": 1,
+                  "startLine": 2
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "Module-level shared value 'counter' is mutable or globally visible."
+          },
+          "properties": {
+            "context": {
+              "member": null,
+              "module": "Messy",
+              "namespace": null,
+              "type": null
+            },
+            "helpUri": "https://github.com/quality-gates/messfsharp#globalvariable",
+            "priority": 3,
+            "ruleset": "fsharp"
+          },
+          "ruleId": "GlobalVariable"
+        },
+        {
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "dirty/script.fsx"
+                },
+                "region": {
+                  "endColumn": 30,
+                  "endLine": 1,
+                  "startColumn": 1,
+                  "startLine": 1
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "Module-level shared value 'scriptCounter' is mutable or globally visible."
+          },
+          "properties": {
+            "context": {
+              "member": null,
+              "module": null,
+              "namespace": null,
+              "type": null
+            },
+            "helpUri": "https://github.com/quality-gates/messfsharp#globalvariable",
+            "priority": 3,
+            "ruleset": "fsharp"
+          },
+          "ruleId": "GlobalVariable"
+        }
+      ],
+      "tool": {
+        "driver": {
+          "name": "messfsharp",
+          "rules": [
+            {
+              "helpUri": "https://github.com/quality-gates/messfsharp#globalvariable",
+              "id": "GlobalVariable",
+              "name": "GlobalVariable",
+              "shortDescription": {
+                "text": "messfsharp GlobalVariable"
+              }
+            }
+          ],
+          "version": "0.1.18"
+        }
+      }
+    }
+  ],
+  "version": "2.1.0"
+}
+--stderr--
+dirty/Broken.fs:3:1: error: Incomplete structured construct at or before this point in binding
+dirty/Broken.fs:3:1: error: Unexpected syntax or possible incorrect indentation: this token is offside of context started at position (2:1). Try indenting this further.
+To continue using non-conforming indentation, pass the '--strict-indentation-' flag to the compiler, or set the language version to F# 7.
+
+### dirty github fsharp
+exit=1
+--stdout--
+::warning file=dirty/Messy.fs,line=2,col=1,endLine=2,endColumn=24,title=GlobalVariable::Module-level shared value 'counter' is mutable or globally visible.
+::warning file=dirty/script.fsx,line=1,col=1,endLine=1,endColumn=30,title=GlobalVariable::Module-level shared value 'scriptCounter' is mutable or globally visible.
+::error file=dirty/Broken.fs,line=3,col=1,title=messfsharp::Incomplete structured construct at or before this point in binding
+::error file=dirty/Broken.fs,line=3,col=1,title=messfsharp::Unexpected syntax or possible incorrect indentation: this token is offside of context started at position (2:1). Try indenting this further.%0ATo continue using non-conforming indentation, pass the '--strict-indentation-' flag to the compiler, or set the language version to F# 7.
+--stderr--
+dirty/Broken.fs:3:1: error: Incomplete structured construct at or before this point in binding
+dirty/Broken.fs:3:1: error: Unexpected syntax or possible incorrect indentation: this token is offside of context started at position (2:1). Try indenting this further.
+To continue using non-conforming indentation, pass the '--strict-indentation-' flag to the compiler, or set the language version to F# 7.
+
+### dirty gitlab fsharp
+exit=1
+--stdout--
+[
+  {
+    "check_name": "GlobalVariable",
+    "context": {
+      "member": null,
+      "module": "Messy",
+      "namespace": null,
+      "type": null
+    },
+    "description": "Module-level shared value 'counter' is mutable or globally visible.",
+    "fingerprint": "23E97F67369BA1D5AC18247C269A6B7B7CC2D67C32F245085FB84A94D8260132",
+    "help_uri": "https://github.com/quality-gates/messfsharp#globalvariable",
+    "location": {
+      "lines": {
+        "begin": 2,
+        "end": 2
+      },
+      "path": "dirty/Messy.fs",
+      "positions": {
+        "begin": {
+          "column": 1,
+          "line": 2
+        },
+        "end": {
+          "column": 24,
+          "line": 2
+        }
+      }
+    },
+    "priority": 3,
+    "ruleset": "fsharp",
+    "severity": "major",
+    "tool": "messfsharp",
+    "version": "0.1.18"
+  },
+  {
+    "check_name": "GlobalVariable",
+    "context": {
+      "member": null,
+      "module": null,
+      "namespace": null,
+      "type": null
+    },
+    "description": "Module-level shared value 'scriptCounter' is mutable or globally visible.",
+    "fingerprint": "CA73BE98B046AF9CE7AAEA20E52681AF25B4D993C96238E42C93AD1001345FB2",
+    "help_uri": "https://github.com/quality-gates/messfsharp#globalvariable",
+    "location": {
+      "lines": {
+        "begin": 1,
+        "end": 1
+      },
+      "path": "dirty/script.fsx",
+      "positions": {
+        "begin": {
+          "column": 1,
+          "line": 1
+        },
+        "end": {
+          "column": 30,
+          "line": 1
+        }
+      }
+    },
+    "priority": 3,
+    "ruleset": "fsharp",
+    "severity": "major",
+    "tool": "messfsharp",
+    "version": "0.1.18"
+  },
+  {
+    "check_name": "messfsharp-processing",
+    "context": {
+      "member": null,
+      "module": null,
+      "namespace": null,
+      "type": null
+    },
+    "description": "Incomplete structured construct at or before this point in binding",
+    "fingerprint": "C184EBBEF903C25D728EA1882F46A611D989318C21C2D4709095959C009CFE80",
+    "help_uri": null,
+    "location": {
+      "lines": {
+        "begin": 3,
+        "end": 3
+      },
+      "path": "dirty/Broken.fs",
+      "positions": {
+        "begin": {
+          "column": 1,
+          "line": 3
+        },
+        "end": {
+          "column": 1,
+          "line": 3
+        }
+      }
+    },
+    "priority": 1,
+    "ruleset": "",
+    "severity": "critical",
+    "tool": "messfsharp",
+    "version": "0.1.18"
+  },
+  {
+    "check_name": "messfsharp-processing",
+    "context": {
+      "member": null,
+      "module": null,
+      "namespace": null,
+      "type": null
+    },
+    "description": "Unexpected syntax or possible incorrect indentation: this token is offside of context started at position (2:1). Try indenting this further.\nTo continue using non-conforming indentation, pass the '--strict-indentation-' flag to the compiler, or set the language version to F# 7.",
+    "fingerprint": "AEC0AF425A46F691EF7135B87006418A49CE214213F0FB10BD323338FB21367E",
+    "help_uri": null,
+    "location": {
+      "lines": {
+        "begin": 3,
+        "end": 3
+      },
+      "path": "dirty/Broken.fs",
+      "positions": {
+        "begin": {
+          "column": 1,
+          "line": 3
+        },
+        "end": {
+          "column": 1,
+          "line": 3
+        }
+      }
+    },
+    "priority": 1,
+    "ruleset": "",
+    "severity": "critical",
+    "tool": "messfsharp",
+    "version": "0.1.18"
+  }
+]
+--stderr--
+dirty/Broken.fs:3:1: error: Incomplete structured construct at or before this point in binding
+dirty/Broken.fs:3:1: error: Unexpected syntax or possible incorrect indentation: this token is offside of context started at position (2:1). Try indenting this further.
+To continue using non-conforming indentation, pass the '--strict-indentation-' flag to the compiler, or set the language version to F# 7.
+
+### dirty checkstyle fsharp
+exit=1
+--stdout--
+<checkstyle version="10.3" tool="messfsharp" toolVersion="0.1.18"><file name="dirty/Messy.fs"><error line="2" column="1" endLine="2" endColumn="24" severity="warning" message="Module-level shared value 'counter' is mutable or globally visible." source="messfsharp.GlobalVariable" ruleset="fsharp" priority="3" namespace="" module="Messy" type="" member="" helpUri="https://github.com/quality-gates/messfsharp#globalvariable" /></file><file name="dirty/script.fsx"><error line="1" column="1" endLine="1" endColumn="30" severity="warning" message="Module-level shared value 'scriptCounter' is mutable or globally visible." source="messfsharp.GlobalVariable" ruleset="fsharp" priority="3" namespace="" module="" type="" member="" helpUri="https://github.com/quality-gates/messfsharp#globalvariable" /></file><file name="dirty/Broken.fs"><error line="3" severity="error" message="Incomplete structured construct at or before this point in binding" source="messfsharp.processing" column="1" endLine="3" endColumn="1" /></file><file name="dirty/Broken.fs"><error line="3" severity="error" message="Unexpected syntax or possible incorrect indentation: this token is offside of context started at position (2:1). Try indenting this further.&#xA;To continue using non-conforming indentation, pass the '--strict-indentation-' flag to the compiler, or set the language version to F# 7." source="messfsharp.processing" column="1" endLine="3" endColumn="1" /></file></checkstyle>
+--stderr--
+dirty/Broken.fs:3:1: error: Incomplete structured construct at or before this point in binding
+dirty/Broken.fs:3:1: error: Unexpected syntax or possible incorrect indentation: this token is offside of context started at position (2:1). Try indenting this further.
+To continue using non-conforming indentation, pass the '--strict-indentation-' flag to the compiler, or set the language version to F# 7.
+
+### dirty xml fsharp
+exit=1
+--stdout--
+<report tool="messfsharp" version="0.1.18"><violations><violation file="dirty/Messy.fs" startLine="2" startColumn="1" endLine="2" endColumn="24" rule="GlobalVariable" ruleset="fsharp" priority="3" helpUri="https://github.com/quality-gates/messfsharp#globalvariable"><description>Module-level shared value 'counter' is mutable or globally visible.</description><context namespace="" module="Messy" type="" member="" /></violation><violation file="dirty/script.fsx" startLine="1" startColumn="1" endLine="1" endColumn="30" rule="GlobalVariable" ruleset="fsharp" priority="3" helpUri="https://github.com/quality-gates/messfsharp#globalvariable"><description>Module-level shared value 'scriptCounter' is mutable or globally visible.</description><context namespace="" module="" type="" member="" /></violation></violations><errors><error file="dirty/Broken.fs" startLine="3" startColumn="1">Incomplete structured construct at or before this point in binding</error><error file="dirty/Broken.fs" startLine="3" startColumn="1">Unexpected syntax or possible incorrect indentation: this token is offside of context started at position (2:1). Try indenting this further.
+To continue using non-conforming indentation, pass the '--strict-indentation-' flag to the compiler, or set the language version to F# 7.</error></errors></report>
+--stderr--
+dirty/Broken.fs:3:1: error: Incomplete structured construct at or before this point in binding
+dirty/Broken.fs:3:1: error: Unexpected syntax or possible incorrect indentation: this token is offside of context started at position (2:1). Try indenting this further.
+To continue using non-conforming indentation, pass the '--strict-indentation-' flag to the compiler, or set the language version to F# 7.
+
+### dirty html fsharp
+exit=1
+--stdout--
+<!doctype html>
+<html><head><meta charset="utf-8"><title>messfsharp report</title><style>body{font-family:system-ui,sans-serif}table{border-collapse:collapse;width:100%}th,td{border:1px solid #ddd;padding:.4rem;text-align:left}.p1,.p2{color:#b00020}.p3{color:#8a5700}</style></head><body>
+<h1>messfsharp 0.1.18</h1><table><thead><tr><th>File</th><th>Start</th><th>End</th><th>Rule</th><th>Ruleset</th><th>Priority</th><th>Context</th><th>Description</th><th>Help</th></tr></thead><tbody>
+<tr class="p3"><td>dirty/Messy.fs</td><td>2:1</td><td>2:24</td><td>GlobalVariable</td><td>fsharp</td><td>3</td><td>Messy</td><td>Module-level shared value &#39;counter&#39; is mutable or globally visible.</td><td><a href="https://github.com/quality-gates/messfsharp#globalvariable">https://github.com/quality-gates/messfsharp#globalvariable</a></td></tr>
+<tr class="p3"><td>dirty/script.fsx</td><td>1:1</td><td>1:30</td><td>GlobalVariable</td><td>fsharp</td><td>3</td><td></td><td>Module-level shared value &#39;scriptCounter&#39; is mutable or globally visible.</td><td><a href="https://github.com/quality-gates/messfsharp#globalvariable">https://github.com/quality-gates/messfsharp#globalvariable</a></td></tr>
+</tbody></table>
+<h2>Processing errors</h2><ul>
+<li>dirty/Broken.fs:3:1: Incomplete structured construct at or before this point in binding</li>
+<li>dirty/Broken.fs:3:1: Unexpected syntax or possible incorrect indentation: this token is offside of context started at position (2:1). Try indenting this further.
+To continue using non-conforming indentation, pass the &#39;--strict-indentation-&#39; flag to the compiler, or set the language version to F# 7.</li>
+</ul>
+</body></html>
+--stderr--
+dirty/Broken.fs:3:1: error: Incomplete structured construct at or before this point in binding
+dirty/Broken.fs:3:1: error: Unexpected syntax or possible incorrect indentation: this token is offside of context started at position (2:1). Try indenting this further.
+To continue using non-conforming indentation, pass the '--strict-indentation-' flag to the compiler, or set the language version to F# 7.
+
+### dirty ansi fsharp
+exit=1
+--stdout--
+[33mdirty/Messy.fs:2:GlobalVariable: Module-level shared value 'counter' is mutable or globally visible.[0m
+[33mdirty/script.fsx:1:GlobalVariable: Module-level shared value 'scriptCounter' is mutable or globally visible.[0m
+dirty/Broken.fs:3: error: Incomplete structured construct at or before this point in binding
+dirty/Broken.fs:3: error: Unexpected syntax or possible incorrect indentation: this token is offside of context started at position (2:1). Try indenting this further.
+To continue using non-conforming indentation, pass the '--strict-indentation-' flag to the compiler, or set the language version to F# 7.
+--stderr--
+dirty/Broken.fs:3:1: error: Incomplete structured construct at or before this point in binding
+dirty/Broken.fs:3:1: error: Unexpected syntax or possible incorrect indentation: this token is offside of context started at position (2:1). Try indenting this further.
+To continue using non-conforming indentation, pass the '--strict-indentation-' flag to the compiler, or set the language version to F# 7.
+
+### nested text fsharp
+exit=0
+--stdout--
+--stderr--
+
+### nested text fsharp --ignore-tests
+exit=0
+--stdout--
+--stderr--
+
+### space dir sarif fsharp
+exit=0
+--stdout--
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "runs": [
+    {
+      "invocations": [
+        {
+          "executionSuccessful": true,
+          "toolExecutionNotifications": []
+        }
+      ],
+      "results": [],
+      "tool": {
+        "driver": {
+          "name": "messfsharp",
+          "rules": [],
+          "version": "0.1.18"
+        }
+      }
+    }
+  ],
+  "version": "2.1.0"
+}
+--stderr--
+
+### space dir github fsharp
+exit=0
+--stdout--
+--stderr--
+
+### space dir json fsharp
+exit=0
+--stdout--
+{
+  "errors": [],
+  "tool": "messfsharp",
+  "version": "0.1.18",
+  "violations": []
+}
+--stderr--
+
+### dirty text custom.xml
+exit=1
+--stdout--
+dirty/Messy.fs:3:LongVariable: Variable name 'extraordinaryLongVariableName' exceeds maximum length 20.
+dirty/Broken.fs:3: error: Incomplete structured construct at or before this point in binding
+dirty/Broken.fs:3: error: Unexpected syntax or possible incorrect indentation: this token is offside of context started at position (2:1). Try indenting this further.
+To continue using non-conforming indentation, pass the '--strict-indentation-' flag to the compiler, or set the language version to F# 7.
+--stderr--
+dirty/Broken.fs:3:1: error: Incomplete structured construct at or before this point in binding
+dirty/Broken.fs:3:1: error: Unexpected syntax or possible incorrect indentation: this token is offside of context started at position (2:1). Try indenting this further.
+To continue using non-conforming indentation, pass the '--strict-indentation-' flag to the compiler, or set the language version to F# 7.
+
+### dirty text FSHARP
+exit=1
+--stdout--
+dirty/Messy.fs:2:GlobalVariable: Module-level shared value 'counter' is mutable or globally visible.
+dirty/script.fsx:1:GlobalVariable: Module-level shared value 'scriptCounter' is mutable or globally visible.
+dirty/Broken.fs:3: error: Incomplete structured construct at or before this point in binding
+dirty/Broken.fs:3: error: Unexpected syntax or possible incorrect indentation: this token is offside of context started at position (2:1). Try indenting this further.
+To continue using non-conforming indentation, pass the '--strict-indentation-' flag to the compiler, or set the language version to F# 7.
+--stderr--
+dirty/Broken.fs:3:1: error: Incomplete structured construct at or before this point in binding
+dirty/Broken.fs:3:1: error: Unexpected syntax or possible incorrect indentation: this token is offside of context started at position (2:1). Try indenting this further.
+To continue using non-conforming indentation, pass the '--strict-indentation-' flag to the compiler, or set the language version to F# 7.
+
+### dirty text fsharp --only GlobalVariable
+exit=1
+--stdout--
+dirty/Messy.fs:2:GlobalVariable: Module-level shared value 'counter' is mutable or globally visible.
+dirty/script.fsx:1:GlobalVariable: Module-level shared value 'scriptCounter' is mutable or globally visible.
+dirty/Broken.fs:3: error: Incomplete structured construct at or before this point in binding
+dirty/Broken.fs:3: error: Unexpected syntax or possible incorrect indentation: this token is offside of context started at position (2:1). Try indenting this further.
+To continue using non-conforming indentation, pass the '--strict-indentation-' flag to the compiler, or set the language version to F# 7.
+--stderr--
+dirty/Broken.fs:3:1: error: Incomplete structured construct at or before this point in binding
+dirty/Broken.fs:3:1: error: Unexpected syntax or possible incorrect indentation: this token is offside of context started at position (2:1). Try indenting this further.
+To continue using non-conforming indentation, pass the '--strict-indentation-' flag to the compiler, or set the language version to F# 7.
+
+### dirty text fsharp --only globalvariable
+exit=1
+--stdout--
+dirty/Messy.fs:2:GlobalVariable: Module-level shared value 'counter' is mutable or globally visible.
+dirty/script.fsx:1:GlobalVariable: Module-level shared value 'scriptCounter' is mutable or globally visible.
+dirty/Broken.fs:3: error: Incomplete structured construct at or before this point in binding
+dirty/Broken.fs:3: error: Unexpected syntax or possible incorrect indentation: this token is offside of context started at position (2:1). Try indenting this further.
+To continue using non-conforming indentation, pass the '--strict-indentation-' flag to the compiler, or set the language version to F# 7.
+--stderr--
+dirty/Broken.fs:3:1: error: Incomplete structured construct at or before this point in binding
+dirty/Broken.fs:3:1: error: Unexpected syntax or possible incorrect indentation: this token is offside of context started at position (2:1). Try indenting this further.
+To continue using non-conforming indentation, pass the '--strict-indentation-' flag to the compiler, or set the language version to F# 7.
+
+### dirty text fsharp --disable GlobalVariable
+exit=1
+--stdout--
+dirty/Broken.fs:3: error: Incomplete structured construct at or before this point in binding
+dirty/Broken.fs:3: error: Unexpected syntax or possible incorrect indentation: this token is offside of context started at position (2:1). Try indenting this further.
+To continue using non-conforming indentation, pass the '--strict-indentation-' flag to the compiler, or set the language version to F# 7.
+--stderr--
+dirty/Broken.fs:3:1: error: Incomplete structured construct at or before this point in binding
+dirty/Broken.fs:3:1: error: Unexpected syntax or possible incorrect indentation: this token is offside of context started at position (2:1). Try indenting this further.
+To continue using non-conforming indentation, pass the '--strict-indentation-' flag to the compiler, or set the language version to F# 7.
+
+### dirty text fsharp --disable NoSuchRule
+exit=1
+--stdout--
+messfsharp: error: Disabled rule 'nosuchrule' is not present in the loaded rulesets.
+--stderr--
+messfsharp: error: Disabled rule 'nosuchrule' is not present in the loaded rulesets.
+
+### dirty text fsharp --only NoSuchRule
+exit=1
+--stdout--
+messfsharp: error: Requested rule 'nosuchrule' is not present in the loaded rulesets.
+--stderr--
+messfsharp: error: Requested rule 'nosuchrule' is not present in the loaded rulesets.
+
+### dirty text fsharp --minimumpriority 1
+exit=1
+--stdout--
+dirty/Broken.fs:3: error: Incomplete structured construct at or before this point in binding
+dirty/Broken.fs:3: error: Unexpected syntax or possible incorrect indentation: this token is offside of context started at position (2:1). Try indenting this further.
+To continue using non-conforming indentation, pass the '--strict-indentation-' flag to the compiler, or set the language version to F# 7.
+--stderr--
+dirty/Broken.fs:3:1: error: Incomplete structured construct at or before this point in binding
+dirty/Broken.fs:3:1: error: Unexpected syntax or possible incorrect indentation: this token is offside of context started at position (2:1). Try indenting this further.
+To continue using non-conforming indentation, pass the '--strict-indentation-' flag to the compiler, or set the language version to F# 7.
+
+### dirty text fsharp --maximumpriority 5
+exit=1
+--stdout--
+dirty/Broken.fs:3: error: Incomplete structured construct at or before this point in binding
+dirty/Broken.fs:3: error: Unexpected syntax or possible incorrect indentation: this token is offside of context started at position (2:1). Try indenting this further.
+To continue using non-conforming indentation, pass the '--strict-indentation-' flag to the compiler, or set the language version to F# 7.
+--stderr--
+dirty/Broken.fs:3:1: error: Incomplete structured construct at or before this point in binding
+dirty/Broken.fs:3:1: error: Unexpected syntax or possible incorrect indentation: this token is offside of context started at position (2:1). Try indenting this further.
+To continue using non-conforming indentation, pass the '--strict-indentation-' flag to the compiler, or set the language version to F# 7.
+
+### dirty text fsharp --minimumpriority 5
+exit=1
+--stdout--
+dirty/Messy.fs:2:GlobalVariable: Module-level shared value 'counter' is mutable or globally visible.
+dirty/script.fsx:1:GlobalVariable: Module-level shared value 'scriptCounter' is mutable or globally visible.
+dirty/Broken.fs:3: error: Incomplete structured construct at or before this point in binding
+dirty/Broken.fs:3: error: Unexpected syntax or possible incorrect indentation: this token is offside of context started at position (2:1). Try indenting this further.
+To continue using non-conforming indentation, pass the '--strict-indentation-' flag to the compiler, or set the language version to F# 7.
+--stderr--
+dirty/Broken.fs:3:1: error: Incomplete structured construct at or before this point in binding
+dirty/Broken.fs:3:1: error: Unexpected syntax or possible incorrect indentation: this token is offside of context started at position (2:1). Try indenting this further.
+To continue using non-conforming indentation, pass the '--strict-indentation-' flag to the compiler, or set the language version to F# 7.
+
+### suppressed text fsharp
+exit=1
+--stdout--
+suppressed: error: Requested path does not exist.
+--stderr--
+suppressed: error: Requested path does not exist.
+
+### suppressed text fsharp --strict
+exit=1
+--stdout--
+suppressed: error: Requested path does not exist.
+--stderr--
+suppressed: error: Requested path does not exist.
+
+### dirty text unknownruleset
+exit=1
+--stdout--
+messfsharp: error: Unknown ruleset 'unknownruleset'.
+--stderr--
+messfsharp: error: Unknown ruleset 'unknownruleset'.
+
+### dirty bogusformat fsharp
+exit=1
+--stdout--
+--stderr--
+error: Unknown report format 'bogusformat'.
+Try 'messfsharp --help' for usage.
+
+### missingpath text fsharp
+exit=1
+--stdout--
+missingpath: error: Requested path does not exist.
+--stderr--
+missingpath: error: Requested path does not exist.
+
+### clean text fsharp --reportfile reports/out.txt
+exit=0
+--stdout--
+--stderr--
+
+out.txt
+### clean text fsharp --suffixes .txt
+exit=0
+--stdout--
+--stderr--
+
+### dirty text fsharp --suffixes .fsx
+exit=2
+--stdout--
+dirty/script.fsx:1:GlobalVariable: Module-level shared value 'scriptCounter' is mutable or globally visible.
+--stderr--
+
+### dirty text fsharp --exclude Broken
+exit=2
+--stdout--
+dirty/Messy.fs:2:GlobalVariable: Module-level shared value 'counter' is mutable or globally visible.
+dirty/script.fsx:1:GlobalVariable: Module-level shared value 'scriptCounter' is mutable or globally visible.
+--stderr--
+
+### dirty text fsharp --basedir /nonexistent-base
+exit=1
+--stdout--
+/Users/jonathanbaldie/.fleet/events/scratch/9e932f11915a5ee3430177c9f68ebaaa68e369bc82fb43635958c4ba7b0ee47f/et.9VTCBV/case/dirty/Messy.fs:2:GlobalVariable: Module-level shared value 'counter' is mutable or globally visible.
+/Users/jonathanbaldie/.fleet/events/scratch/9e932f11915a5ee3430177c9f68ebaaa68e369bc82fb43635958c4ba7b0ee47f/et.9VTCBV/case/dirty/script.fsx:1:GlobalVariable: Module-level shared value 'scriptCounter' is mutable or globally visible.
+/Users/jonathanbaldie/.fleet/events/scratch/9e932f11915a5ee3430177c9f68ebaaa68e369bc82fb43635958c4ba7b0ee47f/et.9VTCBV/case/dirty/Broken.fs:3: error: Incomplete structured construct at or before this point in binding
+/Users/jonathanbaldie/.fleet/events/scratch/9e932f11915a5ee3430177c9f68ebaaa68e369bc82fb43635958c4ba7b0ee47f/et.9VTCBV/case/dirty/Broken.fs:3: error: Unexpected syntax or possible incorrect indentation: this token is offside of context started at position (2:1). Try indenting this further.
+To continue using non-conforming indentation, pass the '--strict-indentation-' flag to the compiler, or set the language version to F# 7.
+--stderr--
+/Users/jonathanbaldie/.fleet/events/scratch/9e932f11915a5ee3430177c9f68ebaaa68e369bc82fb43635958c4ba7b0ee47f/et.9VTCBV/case/dirty/Broken.fs:3:1: error: Incomplete structured construct at or before this point in binding
+/Users/jonathanbaldie/.fleet/events/scratch/9e932f11915a5ee3430177c9f68ebaaa68e369bc82fb43635958c4ba7b0ee47f/et.9VTCBV/case/dirty/Broken.fs:3:1: error: Unexpected syntax or possible incorrect indentation: this token is offside of context started at position (2:1). Try indenting this further.
+To continue using non-conforming indentation, pass the '--strict-indentation-' flag to the compiler, or set the language version to F# 7.
+
+### dirty text fsharp --basedir .
+exit=1
+--stdout--
+dirty/Messy.fs:2:GlobalVariable: Module-level shared value 'counter' is mutable or globally visible.
+dirty/script.fsx:1:GlobalVariable: Module-level shared value 'scriptCounter' is mutable or globally visible.
+dirty/Broken.fs:3: error: Incomplete structured construct at or before this point in binding
+dirty/Broken.fs:3: error: Unexpected syntax or possible incorrect indentation: this token is offside of context started at position (2:1). Try indenting this further.
+To continue using non-conforming indentation, pass the '--strict-indentation-' flag to the compiler, or set the language version to F# 7.
+--stderr--
+dirty/Broken.fs:3:1: error: Incomplete structured construct at or before this point in binding
+dirty/Broken.fs:3:1: error: Unexpected syntax or possible incorrect indentation: this token is offside of context started at position (2:1). Try indenting this further.
+To continue using non-conforming indentation, pass the '--strict-indentation-' flag to the compiler, or set the language version to F# 7.
+
+### dirty/Messy.fs,dirty/script.fsx text fsharp
+exit=2
+--stdout--
+dirty/Messy.fs:2:GlobalVariable: Module-level shared value 'counter' is mutable or globally visible.
+dirty/script.fsx:1:GlobalVariable: Module-level shared value 'scriptCounter' is mutable or globally visible.
+--stderr--
+
+### dirty/Messy.fs,dirty/Messy.fs text fsharp
+exit=2
+--stdout--
+dirty/Messy.fs:2:GlobalVariable: Module-level shared value 'counter' is mutable or globally visible.
+--stderr--
+
+### dirty text fsharp extra1 extra2
+exit=1
+--stdout--
+--stderr--
+error: Analysis requires exactly three positional arguments: <paths> <format> <ruleset[,ruleset...]>.
+Try 'messfsharp --help' for usage.
+
+### --unknownopt dirty text fsharp
+exit=1
+--stdout--
+--stderr--
+error: Unknown option '--unknownopt'.
+Try 'messfsharp --help' for usage.
+
+### dirty text
+exit=1
+--stdout--
+--stderr--
+error: Analysis requires exactly three positional arguments: <paths> <format> <ruleset[,ruleset...]>.
+Try 'messfsharp --help' for usage.
+
+### 
+exit=1
+--stdout--
+--stderr--
+error: No arguments supplied.
+messfsharp - an idiomatic F# mess detector
+
+Usage:
+  messfsharp <paths> <format> <ruleset[,ruleset...]> [options]
+
+Paths are comma-separated files or directories. Formats are:
+  text, xml, json, html, ansi, github, gitlab, checkstyle, sarif
+
+Rulesets are: fsharp, cleancode, codesize, controversial, design,
+  naming, unusedcode, opinionated, explicitness, strictexplicitness,
+  or a custom XML ruleset path.
+
+Options:
+  --minimumpriority <1..5>       Retain priorities less than or equal to this value.
+  --maximumpriority <1..5>       Retain priorities greater than or equal to this value.
+  --reportfile <path>            Write the report to a file instead of stdout.
+  --basedir <path>               Make report paths relative to this directory.
+  --suffixes <.fs,...>           Replace the source suffix list.
+  --exclude <text,...>           Exclude paths containing these substrings.
+  --enable, --only <rule,...>    Select only named loaded rules.
+  --disable <rule,...>           Remove named loaded rules.
+  --ignore-tests                 Skip common test files and directories.
+  --strict                       Include findings with source suppressions.
+  --color                        Colorize text output when appropriate.
+  --verbose, -v                  Include diagnostic rule-loading warnings.
+  --version                      Print the installed version.
+  --help, -h, help               Print this help.
+  --ignore-errors-on-exit        Do not return 1 for processing errors.
+  --ignore-violations-on-exit    Do not return 2 for violations.
+
+Try 'messfsharp --help' for usage.
+
+### help text fsharp
+exit=0
+--stdout--
+--stderr--
+
+### help text fsharp
+exit=0
+--stdout--
+--stderr--
+
+### dirty text fsharp --reportfile=reports/eq.txt
+exit=1
+--stdout--
+--stderr--
+dirty/Broken.fs:3:1: error: Incomplete structured construct at or before this point in binding
+dirty/Broken.fs:3:1: error: Unexpected syntax or possible incorrect indentation: this token is offside of context started at position (2:1). Try indenting this further.
+To continue using non-conforming indentation, pass the '--strict-indentation-' flag to the compiler, or set the language version to F# 7.
+
+dirty/Messy.fs:2:GlobalVariable: Module-level shared value 'counter' is mutable or globally visible.
+dirty/script.fsx:1:GlobalVariable: Module-level shared value 'scriptCounter' is mutable or globally visible.
+dirty/Broken.fs:3: error: Incomplete structured construct at or before this point in binding
+dirty/Broken.fs:3: error: Unexpected syntax or possible incorrect indentation: this token is offside of context started at position (2:1). Try indenting this further.
+To continue using non-conforming indentation, pass the '--strict-indentation-' flag to the compiler, or set the language version to F# 7.
+### dirty text fsharp --minimumpriority=3
+exit=1
+--stdout--
+dirty/Messy.fs:2:GlobalVariable: Module-level shared value 'counter' is mutable or globally visible.
+dirty/script.fsx:1:GlobalVariable: Module-level shared value 'scriptCounter' is mutable or globally visible.
+dirty/Broken.fs:3: error: Incomplete structured construct at or before this point in binding
+dirty/Broken.fs:3: error: Unexpected syntax or possible incorrect indentation: this token is offside of context started at position (2:1). Try indenting this further.
+To continue using non-conforming indentation, pass the '--strict-indentation-' flag to the compiler, or set the language version to F# 7.
+--stderr--
+dirty/Broken.fs:3:1: error: Incomplete structured construct at or before this point in binding
+dirty/Broken.fs:3:1: error: Unexpected syntax or possible incorrect indentation: this token is offside of context started at position (2:1). Try indenting this further.
+To continue using non-conforming indentation, pass the '--strict-indentation-' flag to the compiler, or set the language version to F# 7.
+
+### dirty text fsharp --only
+exit=1
+--stdout--
+--stderr--
+error: --only requires a value.
+Try 'messfsharp --help' for usage.
+
+### dirty text fsharp --only=
+exit=1
+--stdout--
+--stderr--
+error: --only requires a value.
+Try 'messfsharp --help' for usage.
+
+### dirty text fsharp --exclude 
+exit=1
+--stdout--
+--stderr--
+error: --exclude requires a value.
+Try 'messfsharp --help' for usage.
+
+### clean text fsharp --ignore-errors-on-exit
+exit=0
+--stdout--
+--stderr--
+
+### dirty text fsharp --ignore-violations-on-exit
+exit=1
+--stdout--
+dirty/Messy.fs:2:GlobalVariable: Module-level shared value 'counter' is mutable or globally visible.
+dirty/script.fsx:1:GlobalVariable: Module-level shared value 'scriptCounter' is mutable or globally visible.
+dirty/Broken.fs:3: error: Incomplete structured construct at or before this point in binding
+dirty/Broken.fs:3: error: Unexpected syntax or possible incorrect indentation: this token is offside of context started at position (2:1). Try indenting this further.
+To continue using non-conforming indentation, pass the '--strict-indentation-' flag to the compiler, or set the language version to F# 7.
+--stderr--
+dirty/Broken.fs:3:1: error: Incomplete structured construct at or before this point in binding
+dirty/Broken.fs:3:1: error: Unexpected syntax or possible incorrect indentation: this token is offside of context started at position (2:1). Try indenting this further.
+To continue using non-conforming indentation, pass the '--strict-indentation-' flag to the compiler, or set the language version to F# 7.
+
+### dirty/Broken.fs text fsharp --ignore-errors-on-exit
+exit=0
+--stdout--
+dirty/Broken.fs:3: error: Incomplete structured construct at or before this point in binding
+dirty/Broken.fs:3: error: Unexpected syntax or possible incorrect indentation: this token is offside of context started at position (2:1). Try indenting this further.
+To continue using non-conforming indentation, pass the '--strict-indentation-' flag to the compiler, or set the language version to F# 7.
+--stderr--
+dirty/Broken.fs:3:1: error: Incomplete structured construct at or before this point in binding
+dirty/Broken.fs:3:1: error: Unexpected syntax or possible incorrect indentation: this token is offside of context started at position (2:1). Try indenting this further.
+To continue using non-conforming indentation, pass the '--strict-indentation-' flag to the compiler, or set the language version to F# 7.
+
+### dirty/Broken.fs text fsharp --ignore-errors-on-exit --ignore-violations-on-exit
+exit=0
+--stdout--
+dirty/Broken.fs:3: error: Incomplete structured construct at or before this point in binding
+dirty/Broken.fs:3: error: Unexpected syntax or possible incorrect indentation: this token is offside of context started at position (2:1). Try indenting this further.
+To continue using non-conforming indentation, pass the '--strict-indentation-' flag to the compiler, or set the language version to F# 7.
+--stderr--
+dirty/Broken.fs:3:1: error: Incomplete structured construct at or before this point in binding
+dirty/Broken.fs:3:1: error: Unexpected syntax or possible incorrect indentation: this token is offside of context started at position (2:1). Try indenting this further.
+To continue using non-conforming indentation, pass the '--strict-indentation-' flag to the compiler, or set the language version to F# 7.
+
+### clean text fsharp --color
+exit=0
+--stdout--
+--stderr--
+
+### color od
+0000000  033   [   3   3   m   d   i   r   t   y   /   M   e   s   s   y
+0000020    .   f   s   :   2   :   G   l   o   b   a   l   V   a   r   i
+0000040    a   b   l   e   :       M   o   d   u   l   e   -   l   e   v
+0000060    e   l       s   h   a   r   e   d       v   a   l   u   e    
+0000100    '   c   o   u   n   t   e   r   '       i   s       m   u   t
+### ansi od
+0000000  033   [   3   3   m   d   i   r   t   y   /   M   e   s   s   y
+0000020    .   f   s   :   2   :   G   l   o   b   a   l   V   a   r   i
+0000040    a   b   l   e   :       M   o   d   u   l   e   -   l   e   v
+0000060    e   l       s   h   a   r   e   d       v   a   l   u   e    
+0000100    '   c   o   u   n   t   e   r   '       i   s       m   u   t
+### text no-color od (piped)
+0000000    d   i   r   t   y   /   M   e   s   s   y   .   f   s   :   2
+0000020    :   G   l   o   b   a   l   V   a   r   i   a   b   l   e   :
+0000040        M   o   d   u   l   e   -   l   e   v   e   l       s   h
+0000060    a   r   e   d       v   a   l   u   e       '   c   o   u   n
+0000100    t   e   r   '       i   s       m   u   t   a   b   l   e    

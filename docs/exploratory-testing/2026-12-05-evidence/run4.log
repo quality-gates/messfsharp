@@ -1,0 +1,417 @@
+### src text fsharp
+exit=1
+--stdout--
+src/Comments.fs:1:ShortClassName: Type, module, or union-case name 'M' is shorter than minimum length 3.
+src/Cond.fs:1:ShortClassName: Type, module, or union-case name 'M' is shorter than minimum length 3.
+src/Iface.fsi:4:ShortMethodName: Method name 'M' is shorter than minimum length 3.
+src/M.fs:1:ShortClassName: Type, module, or union-case name 'M' is shorter than minimum length 3.
+src/M.fs:2:GlobalVariable: Module-level shared value 'counter' is mutable or globally visible.
+src/script.fsx:1:GlobalVariable: Module-level shared value 'c' is mutable or globally visible.
+src/BadBytes.fs:2: error: Unexpected character '�' in definition. Expected incomplete structured construct at or before this point or other token.
+--stderr--
+src/BadBytes.fs:2:1: error: Unexpected character '�' in definition. Expected incomplete structured construct at or before this point or other token.
+
+### src/Iface.fsi text fsharp
+exit=2
+--stdout--
+src/Iface.fsi:4:ShortMethodName: Method name 'M' is shorter than minimum length 3.
+--stderr--
+
+### src/Iface.fsi json fsharp
+exit=2
+--stdout--
+{
+  "errors": [],
+  "tool": "messfsharp",
+  "version": "0.1.18",
+  "violations": [
+    {
+      "context": {
+        "member": "M",
+        "module": null,
+        "namespace": "Test",
+        "type": "IFoo"
+      },
+      "description": "Method name 'M' is shorter than minimum length 3.",
+      "endColumn": 29,
+      "endLine": 4,
+      "file": "src/Iface.fsi",
+      "helpUri": "https://github.com/quality-gates/messfsharp#shortmethodname",
+      "priority": 3,
+      "rule": "ShortMethodName",
+      "ruleset": "fsharp",
+      "startColumn": 5,
+      "startLine": 4
+    }
+  ]
+}
+--stderr--
+
+### src/script.fsx text fsharp
+exit=2
+--stdout--
+src/script.fsx:1:GlobalVariable: Module-level shared value 'c' is mutable or globally visible.
+--stderr--
+
+### src/Cond.fs text fsharp
+exit=2
+--stdout--
+src/Cond.fs:1:ShortClassName: Type, module, or union-case name 'M' is shorter than minimum length 3.
+--stderr--
+
+### src/BadBytes.fs text fsharp
+exit=1
+--stdout--
+src/BadBytes.fs:2: error: Unexpected character '�' in definition. Expected incomplete structured construct at or before this point or other token.
+--stderr--
+src/BadBytes.fs:2:1: error: Unexpected character '�' in definition. Expected incomplete structured construct at or before this point or other token.
+
+### src/Comments.fs text fsharp
+exit=2
+--stdout--
+src/Comments.fs:1:ShortClassName: Type, module, or union-case name 'M' is shorter than minimum length 3.
+--stderr--
+
+### src text bom.xml
+exit=1
+--stdout--
+src/M.fs:4:LongVariable: Variable name 'aVeryLongVariableNameHere' exceeds maximum length 8.
+src/BadBytes.fs:2: error: Unexpected character '�' in definition. Expected incomplete structured construct at or before this point or other token.
+--stderr--
+src/BadBytes.fs:2:1: error: Unexpected character '�' in definition. Expected incomplete structured construct at or before this point or other token.
+
+### src text docs-example.xml
+exit=1
+--stdout--
+src/BadBytes.fs:2: error: Unexpected character '�' in definition. Expected incomplete structured construct at or before this point or other token.
+--stderr--
+src/BadBytes.fs:2:1: error: Unexpected character '�' in definition. Expected incomplete structured construct at or before this point or other token.
+
+### src text docs-example.xml --verbose
+exit=1
+--stdout--
+src/BadBytes.fs:2: error: Unexpected character '�' in definition. Expected incomplete structured construct at or before this point or other token.
+--stderr--
+warning: Unknown referenced rule 'codesize' in '/Users/jonathanbaldie/.fleet/events/scratch/9e932f11915a5ee3430177c9f68ebaaa68e369bc82fb43635958c4ba7b0ee47f/et.9VTCBV/case4/docs-example.xml'.
+src/BadBytes.fs:2:1: error: Unexpected character '�' in definition. Expected incomplete structured construct at or before this point or other token.
+
+### src/M.fs text prio.xml
+exit=2
+--stdout--
+src/M.fs:2:GlobalVariable: Module-level shared value 'counter' is mutable or globally visible.
+src/M.fs:4:LongVariable: Variable name 'aVeryLongVariableNameHere' exceeds maximum length 8.
+--stderr--
+
+### src/M.fs text prio.xml --minimumpriority 1
+exit=2
+--stdout--
+src/M.fs:2:GlobalVariable: Module-level shared value 'counter' is mutable or globally visible.
+--stderr--
+
+### src/M.fs text prio.xml --minimumpriority 2
+exit=2
+--stdout--
+src/M.fs:2:GlobalVariable: Module-level shared value 'counter' is mutable or globally visible.
+--stderr--
+
+### src/M.fs text prio.xml --maximumpriority 5
+exit=2
+--stdout--
+src/M.fs:4:LongVariable: Variable name 'aVeryLongVariableNameHere' exceeds maximum length 8.
+--stderr--
+
+### src/M.fs text prio.xml --maximumpriority 4
+exit=2
+--stdout--
+src/M.fs:4:LongVariable: Variable name 'aVeryLongVariableNameHere' exceeds maximum length 8.
+--stderr--
+
+### src/M.fs text prio.xml --minimumpriority 2 --maximumpriority 4
+exit=0
+--stdout--
+--stderr--
+
+### src text missingref.xml
+exit=1
+--stdout--
+src/BadBytes.fs:2: error: Unexpected character '�' in definition. Expected incomplete structured construct at or before this point or other token.
+--stderr--
+src/BadBytes.fs:2:1: error: Unexpected character '�' in definition. Expected incomplete structured construct at or before this point or other token.
+
+### src text missingref.xml --verbose
+exit=1
+--stdout--
+src/BadBytes.fs:2: error: Unexpected character '�' in definition. Expected incomplete structured construct at or before this point or other token.
+--stderr--
+warning: Unknown referenced ruleset 'no-such-file.xml' in '/Users/jonathanbaldie/.fleet/events/scratch/9e932f11915a5ee3430177c9f68ebaaa68e369bc82fb43635958c4ba7b0ee47f/et.9VTCBV/case4/missingref.xml'.
+src/BadBytes.fs:2:1: error: Unexpected character '�' in definition. Expected incomplete structured construct at or before this point or other token.
+
+### src text circular.xml
+exit=1
+--stdout--
+src/BadBytes.fs:2: error: Unexpected character '�' in definition. Expected incomplete structured construct at or before this point or other token.
+--stderr--
+src/BadBytes.fs:2:1: error: Unexpected character '�' in definition. Expected incomplete structured construct at or before this point or other token.
+
+### src text fsharp --only CyclomaticComplexity
+exit=1
+--stdout--
+src/BadBytes.fs:2: error: Unexpected character '�' in definition. Expected incomplete structured construct at or before this point or other token.
+--stderr--
+src/BadBytes.fs:2:1: error: Unexpected character '�' in definition. Expected incomplete structured construct at or before this point or other token.
+
+### src/Short.fs text fsharp
+exit=2
+--stdout--
+src/Short.fs:1:ShortClassName: Type, module, or union-case name 'S' is shorter than minimum length 3.
+--stderr--
+
+### src/Short.fs text opinionated
+exit=2
+--stdout--
+src/Short.fs:3:ShortVariable: Variable name 'ab' is shorter than minimum length 3.
+--stderr--
+
+### src/Short.fs text naming
+exit=2
+--stdout--
+src/Short.fs:1:ShortClassName: Type, module, or union-case name 'S' is shorter than minimum length 3.
+src/Short.fs:3:ShortVariable: Variable name 'ab' is shorter than minimum length 3.
+--stderr--
+
+### src/M.fs text explicitness
+exit=2
+--stdout--
+src/M.fs:3:ImplicitInput: 'bump' reads mutable shared value 'counter' instead of taking it as an argument.
+src/M.fs:3:ImplicitOutput: 'bump' writes shared value 'counter' instead of returning the new value.
+--stderr--
+
+### src/M.fs text explicitness,strictexplicitness
+exit=2
+--stdout--
+src/M.fs:3:ImplicitInput: 'bump' reads mutable shared value 'counter' instead of taking it as an argument.
+src/M.fs:3:ImplicitOutput: 'bump' writes shared value 'counter' instead of returning the new value.
+--stderr--
+
+### src text naming,unusedcode,cleancode,design,controversial,codesize
+exit=1
+--stdout--
+src/Comments.fs:1:ShortClassName: Type, module, or union-case name 'M' is shorter than minimum length 3.
+src/Cond.fs:1:ShortClassName: Type, module, or union-case name 'M' is shorter than minimum length 3.
+src/Iface.fsi:4:ShortMethodName: Method name 'M' is shorter than minimum length 3.
+src/M.fs:1:ShortClassName: Type, module, or union-case name 'M' is shorter than minimum length 3.
+src/M.fs:2:GlobalVariable: Module-level shared value 'counter' is mutable or globally visible.
+src/M.fs:4:LongVariable: Variable name 'aVeryLongVariableNameHere' exceeds maximum length 20.
+src/Short.fs:1:ShortClassName: Type, module, or union-case name 'S' is shorter than minimum length 3.
+src/Short.fs:3:ShortVariable: Variable name 'ab' is shorter than minimum length 3.
+src/script.fsx:1:GlobalVariable: Module-level shared value 'c' is mutable or globally visible.
+src/script.fsx:1:ShortVariable: Variable name 'c' is shorter than minimum length 3.
+src/BadBytes.fs:2: error: Unexpected character '�' in definition. Expected incomplete structured construct at or before this point or other token.
+--stderr--
+src/BadBytes.fs:2:1: error: Unexpected character '�' in definition. Expected incomplete structured construct at or before this point or other token.
+
+### src json naming,unusedcode,cleancode,design,controversial,codesize
+exit=1
+--stdout--
+{
+  "errors": [
+    {
+      "file": "src/BadBytes.fs",
+      "location": {
+        "endColumn": 2,
+        "endLine": 2,
+        "file": "src/BadBytes.fs",
+        "startColumn": 1,
+        "startLine": 2
+      },
+      "message": "Unexpected character '�' in definition. Expected incomplete structured construct at or before this point or other token."
+    }
+  ],
+  "tool": "messfsharp",
+  "version": "0.1.18",
+  "violations": [
+    {
+      "context": {
+        "member": null,
+        "module": "M",
+        "namespace": null,
+        "type": null
+      },
+      "description": "Type, module, or union-case name 'M' is shorter than minimum length 3.",
+      "endColumn": 1,
+      "endLine": 4,
+      "file": "src/Comments.fs",
+      "helpUri": "https://github.com/quality-gates/messfsharp#shortclassname",
+      "priority": 3,
+      "rule": "ShortClassName",
+      "ruleset": "naming",
+      "startColumn": 1,
+      "startLine": 1
+    },
+    {
+      "context": {
+        "member": null,
+        "module": "M",
+        "namespace": null,
+        "type": null
+      },
+      "description": "Type, module, or union-case name 'M' is shorter than minimum length 3.",
+      "endColumn": 1,
+      "endLine": 7,
+      "file": "src/Cond.fs",
+      "helpUri": "https://github.com/quality-gates/messfsharp#shortclassname",
+      "priority": 3,
+      "rule": "ShortClassName",
+      "ruleset": "naming",
+      "startColumn": 1,
+      "startLine": 1
+    },
+    {
+      "context": {
+        "member": "M",
+        "module": null,
+        "namespace": "Test",
+        "type": "IFoo"
+      },
+      "description": "Method name 'M' is shorter than minimum length 3.",
+      "endColumn": 29,
+      "endLine": 4,
+      "file": "src/Iface.fsi",
+      "helpUri": "https://github.com/quality-gates/messfsharp#shortmethodname",
+      "priority": 3,
+      "rule": "ShortMethodName",
+      "ruleset": "naming",
+      "startColumn": 5,
+      "startLine": 4
+    },
+    {
+      "context": {
+        "member": null,
+        "module": "M",
+        "namespace": null,
+        "type": null
+      },
+      "description": "Type, module, or union-case name 'M' is shorter than minimum length 3.",
+      "endColumn": 1,
+      "endLine": 6,
+      "file": "src/M.fs",
+      "helpUri": "https://github.com/quality-gates/messfsharp#shortclassname",
+      "priority": 3,
+      "rule": "ShortClassName",
+      "ruleset": "naming",
+      "startColumn": 1,
+      "startLine": 1
+    },
+    {
+      "context": {
+        "member": null,
+        "module": "M",
+        "namespace": null,
+        "type": null
+      },
+      "description": "Module-level shared value 'counter' is mutable or globally visible.",
+      "endColumn": 24,
+      "endLine": 2,
+      "file": "src/M.fs",
+      "helpUri": "https://github.com/quality-gates/messfsharp#globalvariable",
+      "priority": 3,
+      "rule": "GlobalVariable",
+      "ruleset": "design",
+      "startColumn": 1,
+      "startLine": 2
+    },
+    {
+      "context": {
+        "member": null,
+        "module": "M",
+        "namespace": null,
+        "type": null
+      },
+      "description": "Variable name 'aVeryLongVariableNameHere' exceeds maximum length 20.",
+      "endColumn": 34,
+      "endLine": 4,
+      "file": "src/M.fs",
+      "helpUri": "https://github.com/quality-gates/messfsharp#longvariable",
+      "priority": 3,
+      "rule": "LongVariable",
+      "ruleset": "naming",
+      "startColumn": 1,
+      "startLine": 4
+    },
+    {
+      "context": {
+        "member": null,
+        "module": "S",
+        "namespace": null,
+        "type": null
+      },
+      "description": "Type, module, or union-case name 'S' is shorter than minimum length 3.",
+      "endColumn": 1,
+      "endLine": 4,
+      "file": "src/Short.fs",
+      "helpUri": "https://github.com/quality-gates/messfsharp#shortclassname",
+      "priority": 3,
+      "rule": "ShortClassName",
+      "ruleset": "naming",
+      "startColumn": 1,
+      "startLine": 1
+    },
+    {
+      "context": {
+        "member": null,
+        "module": "S",
+        "namespace": null,
+        "type": null
+      },
+      "description": "Variable name 'ab' is shorter than minimum length 3.",
+      "endColumn": 18,
+      "endLine": 3,
+      "file": "src/Short.fs",
+      "helpUri": "https://github.com/quality-gates/messfsharp#shortvariable",
+      "priority": 3,
+      "rule": "ShortVariable",
+      "ruleset": "naming",
+      "startColumn": 7,
+      "startLine": 3
+    },
+    {
+      "context": {
+        "member": null,
+        "module": null,
+        "namespace": null,
+        "type": null
+      },
+      "description": "Module-level shared value 'c' is mutable or globally visible.",
+      "endColumn": 18,
+      "endLine": 1,
+      "file": "src/script.fsx",
+      "helpUri": "https://github.com/quality-gates/messfsharp#globalvariable",
+      "priority": 3,
+      "rule": "GlobalVariable",
+      "ruleset": "design",
+      "startColumn": 1,
+      "startLine": 1
+    },
+    {
+      "context": {
+        "member": null,
+        "module": null,
+        "namespace": null,
+        "type": null
+      },
+      "description": "Variable name 'c' is shorter than minimum length 3.",
+      "endColumn": 18,
+      "endLine": 1,
+      "file": "src/script.fsx",
+      "helpUri": "https://github.com/quality-gates/messfsharp#shortvariable",
+      "priority": 3,
+      "rule": "ShortVariable",
+      "ruleset": "naming",
+      "startColumn": 1,
+      "startLine": 1
+    }
+  ]
+}
+--stderr--
+src/BadBytes.fs:2:1: error: Unexpected character '�' in definition. Expected incomplete structured construct at or before this point or other token.
+

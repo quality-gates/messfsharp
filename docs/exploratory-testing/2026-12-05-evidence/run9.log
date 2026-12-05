@@ -1,0 +1,33 @@
+### src/P1.fs text explicitness
+exit=2
+--stdout--
+src/P1.fs:3:UnknownEffect: 'isGreen' has unknown effect from 'Green' because the target is outside the analyzed subset.
+--stderr--
+
+### src/P2.fs text explicitness
+exit=0
+--stdout--
+--stderr--
+
+### src/P3.fs text explicitness
+exit=0
+--stdout--
+--stderr--
+
+### src/P4.fs text explicitness
+exit=2
+--stdout--
+src/P4.fs:3:UnknownEffect: 'get' has unknown effect from 'Green' because the target is outside the analyzed subset.
+--stderr--
+
+### src/P5.fs text explicitness
+exit=0
+--stdout--
+--stderr--
+
+### src/P6.fs text explicitness
+exit=2
+--stdout--
+src/P6.fs:3:UnknownEffect: 'unpair' has unknown effect from 'Pair' because the target is outside the analyzed subset.
+--stderr--
+
