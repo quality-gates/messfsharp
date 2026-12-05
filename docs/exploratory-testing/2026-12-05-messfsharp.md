@@ -6,7 +6,7 @@ Build: `origin/main` at `3f65c30`, version `0.1.18`, Release, .NET SDK `10.0.302
 
 ## Starting state and cleanup
 
-All temporary test scripts, fixtures, and logs were created under a scratch directory made with `mktemp -d "$TMPDIR/et.XXXXXX"` and kept there for the whole run. One deviation: at setup, a one-line pointer file recording the scratch path was briefly written to `/tmp/et_scratch_path`; it was removed before any test ran and no check depended on it (every script hard-codes the scratch path). No temporary files were written anywhere else; the published evidence above is the deliberate report destination, not scratch.
+All temporary test scripts, fixtures, and logs were created under a scratch directory made with `mktemp -d "$TMPDIR/et.XXXXXX"` and kept there for the whole run. One deviation: at setup, a one-line pointer file recording the scratch path was briefly written to `/tmp/et_scratch_path`; it was removed before any test ran and no check depended on it (every script hard-codes the scratch path). Apart from that removed pointer file, no temporary files were written anywhere else; the published evidence above is the deliberate report destination, not scratch.
 
 Each run was a sequential shell script, so there was nothing to register beyond the script itself. No browser, application server, container, image, volume, or listening port was started. `dotnet build-server shutdown` was run at the end to stop the MSBuild worker. The owner cannot clean up after an uncatchable kill; no such event occurred.
 
@@ -18,7 +18,7 @@ Goal: valid findings, parse errors, and a report CI can consume, with the docume
 
 - Ordinary path: a clean file exited 0 with an empty report; a file with a mutated module variable exited 2 under `text`, `json`, `sarif`, `github`, `gitlab`, `checkstyle`, `xml`, `html`, and `ansi`. JSON, XML, checkstyle, SARIF, and GitLab outputs for a directory containing spaces, `#`, `&`, `<`, a quote, and unicode in names parsed cleanly with Python's `json`/`xml` parsers; SARIF URIs percent-encode spaces and `#`, GitHub annotations escape `,` and `:` in properties.
 - Variations: a malformed file alongside valid files still reported the valid findings and exited 1; `--ignore-errors-on-exit` changed that to 2, and `--ignore-violations-on-exit` changed a finding-only scan to 0, without changing report bytes. `--reportfile` created parent directories and replaced existing files. Missing paths, unknown rulesets, malformed custom XML, unknown formats, unknown options, missing option values, and bad priorities all exited 1 with a diagnostic.
-- Real project: the CI self-analysis command (`messfsharp.dll src/MessFSharp text fsharp,codesize,design --ignore-tests`) exited 0 with no findings, matching the repo's own gate.
+- Real project: the CI self-analysis command (`messfsharp.dll src/MessFSharp text fsharp,codesize,design --ignore-tests`) exited 0 with no findings, matching the repo's own gate ([run10.sh](2026-12-05-evidence/run10.sh), [run10.log](2026-12-05-evidence/run10.log)).
 
 ### 2. Tune discovery and rulesets
 
@@ -70,3 +70,15 @@ Goal: a reviewed exception stops failing CI, `--strict` reveals it again, and or
 - Hosted GitHub/GitLab annotation rendering was not exercised; only the emitted workflow-command text and Code Quality JSON were inspected.
 - Large projects and performance were not re-measured. The full test suite passed this run (264 tests, 0 failed; see [test.log](2026-12-05-evidence/test.log)), unlike the timing-assertion failure recorded in the 2026-11-09 report, which did not recur here.
 - Rules beyond those exercised (`Excessive*`, `CouplingBetweenObjects`, `DevelopmentCodeFragment`, `BooleanGetMethodName`, `DuplicatedArrayKey`, and most `explicitness` effects) were covered only indirectly through the synthetic fixtures; prior passes cover them more deeply.
+
+## Independent review
+
+A separate ephemeral agent session (`pi -p --no-session`, read-only tools, session name `et-review-2026-12-05`, not sharing this session's context) reviewed the report, the evidence, issues #245/#246, and PR #247, re-ran both replay scripts, and spot-checked claims (test count, self-analysis, CI checks, duplicate searches, cleanup/landing state).
+
+Verdict: **PASS+NOTES**.
+
+Notes, all non-blocking, and how each was addressed:
+
+1. The self-analysis claim had no published run script (only an empty `self.txt`). The reviewer re-ran it independently (exit 0, no output); this report now also ships [run10.sh](2026-12-05-evidence/run10.sh)/[run10.log](2026-12-05-evidence/run10.log) so the claim is script-reproducible.
+2. The remote branch `origin/et/2026-12-05-cli-pass` still existed. It was deleted after the merge.
+3. The cleanup wording sat awkwardly against the disclosed `/tmp` pointer file. The sentence now says "apart from that removed pointer file" explicitly.
