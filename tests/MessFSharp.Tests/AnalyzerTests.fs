@@ -3879,6 +3879,36 @@ let compute () =
         Assert.DoesNotContain("UnusedLocalVariable", ruleNames)
 
     [<Fact>]
+    let ``type-local let-bound function called from a member is not unused`` () =
+        let analyzed = analyzeSource (File.ReadAllText(fixture "issue-245-type-local-function.fs"))
+
+        let rule = Rules.all |> List.find (fun r -> r.Name = "UnusedLocalVariable")
+        let violations = rule.Check analyzed Map.empty
+
+        let flaggedNames = violations |> List.map (fun violation -> violation.Description)
+        // Only the genuinely unused helper in ServiceUnused is flagged, once.
+        Assert.Equal<string list>([ "Local binding 'helper' is never used." ], flaggedNames)
+
+    [<Fact>]
+    let ``engine reports only the genuinely unused type-local helper for the issue 245 fixture`` () =
+        // End-to-end guard through the engine: the unusedcode ruleset is clean aside
+        // from the genuinely unused helper, which keeps its existing finding.
+        let result =
+            Engine.run
+                "0.1.0"
+                { Defaults.analysisOptions with
+                    Paths = [ fixture "issue-245-type-local-function.fs" ]
+                    Rulesets = [ "unusedcode" ]
+                    Format = Json }
+
+        let localNames =
+            result.Report.Violations
+            |> List.filter (fun v -> v.RuleName = "UnusedLocalVariable")
+            |> List.map (fun v -> v.Description)
+
+        Assert.Equal<string list>([ "Local binding 'helper' is never used." ], localNames)
+
+    [<Fact>]
     let ``XML doc comments above a class do not hide its field references`` () =
         let analyzed =
             analyzeSource
