@@ -3880,7 +3880,8 @@ let compute () =
 
     [<Fact>]
     let ``type-local let-bound function called from a member is not unused`` () =
-        let analyzed = analyzeSource (File.ReadAllText(fixture "issue-245-type-local-function.fs"))
+        let analyzed =
+            analyzeSource (File.ReadAllText(fixture "issue-245-type-local-function.fs"))
 
         let rule = Rules.all |> List.find (fun r -> r.Name = "UnusedLocalVariable")
         let violations = rule.Check analyzed Map.empty

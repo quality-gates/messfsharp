@@ -18,7 +18,7 @@ type ServiceValue() =
 
 let moduleHelper x = x + 1
 
-let moduleRun() = moduleHelper 1
+let moduleRun () = moduleHelper 1
 
 type ServiceLocal() =
     member _.Run() =
